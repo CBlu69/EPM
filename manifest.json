@@ -1,0 +1,14 @@
+{
+  "name": "ESKAN INTELLIGENCE — تحلیل پروژه",
+  "short_name": "اسکان اینتلیجنس",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "./eskan-intelligence.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1320",
+  "theme_color": "#0d1320",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d1320">
+<link rel="manifest" href="manifest.json">
+<title>ESKAN INTELLIGENCE | تحلیل پروژه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1320;--card:#172033;--card2:#1c2740;--line:#263250;--tx:#e8edf7;--mut:#8f9bb5;--gold:#d8ae4f;--teal:#3bb2c4;--ok:#35b27a;--warn:#e2a03f;--err:#e0604c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 520px at 85% -10%,#1d2f5560,transparent),var(--bg);color:var(--tx);font:14px/1.75 Vazirmatn,Tahoma,'Segoe UI',sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit;color:inherit}
+.shell{max-width:1320px;margin:0 auto;padding:14px 16px 60px}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 4px 16px}
+.brand{display:flex;flex-direction:column;line-height:1.2}
+.brand b{font-family:'Segoe UI',Arial,sans-serif;letter-spacing:.28em;font-size:15px;color:var(--gold);direction:ltr;text-align:right}
+.brand span{font-size:12px;color:var(--mut);margin-top:3px}
+.top .sp{flex:1}
+.top select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:180px}
+.btn{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:7px 14px;cursor:pointer;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:var(--gold);color:var(--gold)}
+.btn.pri{background:linear-gradient(135deg,#d8ae4f,#b98a2c);color:#1a1405;border-color:transparent;font-weight:700}
+.btn.pri:hover{color:#1a1405;filter:brightness(1.08)}
+.btn.sm{padding:3px 10px;font-size:12px}
+.btn.dng:hover{border-color:var(--err);color:var(--err)}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:16px}
+.st{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:right;position:relative;transition:.15s;display:flex;gap:10px;align-items:flex-start}
+.st:hover{border-color:#3a4a73}
+.st.on{border-color:var(--gold);background:linear-gradient(180deg,#223052,var(--card))}
+.st .n{font-family:'Segoe UI',Arial,sans-serif;font-size:20px;font-weight:700;color:var(--gold);line-height:1;opacity:.9;direction:ltr}
+.st .tt{font-weight:700;font-size:13px;line-height:1.35}
+.st .ss{font-size:11px;color:var(--mut);line-height:1.4;margin-top:2px}
+.dot{position:absolute;top:8px;left:10px;width:9px;height:9px;border-radius:50%;background:#3a4668}
+.dot.ok{background:var(--ok)}.dot.warn{background:var(--warn)}.dot.err{background:var(--err)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:16px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:14px}
+.card h3{margin:0 0 12px;font-size:15px;color:var(--gold);display:flex;align-items:center;gap:8px}
+.card h3 small{color:var(--mut);font-weight:400;font-size:12px}
+.pg h2{margin:0 0 4px;font-size:20px}
+.pg .lead{color:var(--mut);margin:0 0 16px}
+.fg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 14px}
+label.f{display:flex;flex-direction:column;gap:4px;position:relative}
+label.f>span{font-size:12.5px;color:var(--mut)}
+label.f .rq{color:var(--err);margin-right:3px}
+label.f em{position:absolute;left:10px;bottom:8px;font-style:normal;font-size:11.5px;color:var(--mut);pointer-events:none}
+label.f small{font-size:11.5px;color:var(--mut);opacity:.85}
+label.f.w2{grid-column:1/-1}
+input,select,textarea{background:#0f1729;border:1px solid var(--line);border-radius:10px;padding:8px 11px;width:100%;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #3bb2c422}
+input[data-t=num]{direction:ltr;text-align:right}
+input[type=checkbox]{width:auto}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{background:#111a2e;color:var(--mut);font-weight:500;text-align:right;padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:6px 9px;border-bottom:1px solid #1f2a45;vertical-align:middle}
+table.t td input,table.t td select{padding:4px 8px;font-size:13px}
+table.t tr.tot td{font-weight:700;background:#111a2e}
+.num{direction:ltr;text-align:right;white-space:nowrap}
+.tw{overflow-x:auto}
+.badge{display:inline-block;padding:1px 9px;border-radius:99px;font-size:11.5px;border:1px solid var(--line);color:var(--mut)}
+.badge.ok{color:var(--ok);border-color:#35b27a55}.badge.warn{color:var(--warn);border-color:#e2a03f55}.badge.err{color:var(--err);border-color:#e0604c55}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.kpi small{color:var(--mut);font-size:12px;display:block}
+.kpi b{font-size:18px}
+.kpi.ok b{color:var(--ok)}.kpi.err b{color:var(--err)}.kpi.warn b{color:var(--warn)}.kpi.g b{color:var(--gold)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.drop{border:2px dashed #34456f;border-radius:16px;padding:26px;text-align:center;cursor:pointer;transition:.15s;background:#111a2e}
+.drop:hover,.drop.ov{border-color:var(--gold);background:#16213a}
+.drop b{display:block;font-size:15px}.drop span{color:var(--mut);font-size:12.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chip{background:var(--card2);border:1px solid var(--line);border-radius:99px;padding:2px 12px;font-size:12px;color:var(--mut)}
+.msg{padding:7px 10px;border-radius:10px;border:1px solid var(--line);margin-bottom:6px;font-size:12.5px;display:flex;gap:8px;cursor:pointer;line-height:1.55}
+.msg.err{border-color:#e0604c66;background:#e0604c12}.msg.warn{border-color:#e2a03f66;background:#e2a03f10}
+.msg i{font-style:normal}
+.side .card{padding:14px 16px}
+.side dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px;font-size:13px}
+.side dt{color:var(--mut)}.side dd{margin:0;text-align:left;direction:ltr;font-weight:500}
+.bar{height:8px;border-radius:99px;background:#0f1729;overflow:hidden;min-width:80px}
+.bar i{display:block;height:100%;border-radius:99px}
+.note{background:#111a2e;border:1px dashed #34456f;border-radius:12px;padding:10px 14px;color:var(--mut);font-size:12.5px;margin-bottom:12px}
+.note b{color:var(--tx)}
+.risk{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #1f2a45}
+.risk:last-child{border:0}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--teal)}
+.report{background:#fff;color:#1a2233;border-radius:16px;padding:30px 34px}
+.report h1{font-size:22px;margin:0 0 4px;color:#0d1320}
+.report h2{font-size:16px;border-bottom:2px solid #d8ae4f;padding-bottom:3px;margin:22px 0 8px;color:#0d1320}
+.report p,.report li{color:#2a3550}
+.report table.t th{background:#eef1f7;color:#334}
+.report table.t td{border-bottom:1px solid #e2e6ef;color:#1a2233}
+.report table.t tr.tot td{background:#f4f6fb}
+.report .vd{display:inline-block;padding:3px 16px;border-radius:99px;font-weight:700;color:#fff}
+.report .vd.ok{background:#238a5c}.report .vd.warn{background:#c98a1f}.report .vd.err{background:#c24a37}.report .vd.mut{background:#7a869f}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0b101c;border:1px solid var(--gold);padding:9px 20px;border-radius:12px;z-index:50;box-shadow:0 8px 30px #0008}
+svg text{font-family:Vazirmatn,Tahoma,sans-serif}
+dialog{background:var(--card);color:var(--tx);border:1px solid var(--gold);border-radius:16px;padding:18px 20px;width:min(520px,92vw)}
+dialog::backdrop{background:#000a}
+dialog h3{margin:0 0 12px;color:var(--gold)}
+dialog label.f{margin-bottom:10px}
+pre{background:#0f1729;border:1px solid var(--line);border-radius:10px;padding:10px;overflow:auto;font-size:12px;white-space:pre-wrap;text-align:left;direction:ltr}
+.gt{display:grid;grid-template-columns:200px 1fr;gap:7px 10px;align-items:center;font-size:12.5px}
+.gt .tr{position:relative;height:14px;background:#0f1729;border-radius:99px}
+.gt .tr i{position:absolute;top:0;bottom:0;border-radius:99px;background:linear-gradient(270deg,var(--teal),var(--gold))}
+@media(max-width:1020px){.layout{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}.st .ss{display:none}.report{padding:18px}}
+@media print{
+ body.pr{background:#fff}
+ body.pr *{visibility:hidden}
+ body.pr #report,body.pr #report *{visibility:visible}
+ body.pr #report{position:absolute;top:0;right:0;left:0;border-radius:0;padding:0}
+ .toast{display:none}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+'use strict';
+/* =====================================================================
+   ESKAN INTELLIGENCE — موتور تحلیل پروژه (قانون‌محور، بدون AI)
+   ===================================================================== */
+
+/* ---------- ابزارهای عمومی ---------- */
+const FA='۰۱۲۳۴۵۶۷۸۹',AR='٠١٢٣٤٥٦٧٨٩';
+const num=v=>{
+  if(v===null||v===undefined||v==='')return 0;
+  if(typeof v==='number')return isFinite(v)?v:0;
+  const s=String(v).replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/[٬,،\s]/g,'').replace('٫','.').replace('٪','');
+  const n=parseFloat(s);return isFinite(n)?n:0;
+};
+const fa=(n,d=0)=>(n===null||n===undefined||!isFinite(n))?'—':Number(n).toLocaleString('fa-IR',{maximumFractionDigits:d});
+const money=v=>{if(v===null||v===undefined||!isFinite(v))return '—';const a=Math.abs(v);if(a>=1e9)return fa(v/1e9,2)+' میلیارد';if(a>=1e6)return fa(v/1e6,1)+' میلیون';return fa(v)};
+const pct=(v,d=1)=>(v===null||v===undefined||!isFinite(v))?'—':fa(v*100,d)+'٪';
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s==null?'':s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[\u200c\u200f\u200e]/g,' ').replace(/[۰-۹]/g,d=>FA.indexOf(d)).replace(/[٠-٩]/g,d=>AR.indexOf(d)).replace(/\s+/g,' ').trim().toLowerCase();
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const faStr=s=>String(s).replace(/\d/g,d=>FA[d]);
+const get=(o,p)=>p.split('.').reduce((a,k)=>a==null?a:a[k],o);
+const set=(o,p,v)=>{const ks=p.split('.');const l=ks.pop();const t=ks.reduce((a,k)=>(a[k]==null?(a[k]={}):a[k]),o);t[l]=v};
+
+/* تاریخ شمسی: جمع ماه */
+function pj(s){const m=norm(s).match(/(\d{4})\D+(\d{1,2})\D+(\d{1,2})/);return m?[+m[1],+m[2],+m[3]]:null}
+function addM(s,n){const d=pj(s);if(!d)return '';let[y,m,dd]=d;const t=y*12+(m-1)+n;y=Math.floor(t/12);m=t%12+1;return faStr(y+'/'+String(m).padStart(2,'0')+'/'+String(Math.min(dd,29)).padStart(2,'0'))}
+
+/* ---------- داده‌های مرجع و ضرایب فنی ---------- */
+const SKEYS=['concrete','steel','masonry'];
+const STRUCTN={concrete:'اسکلت بتنی',steel:'اسکلت فلزی',masonry:'بنایی / کم‌طبقه'};
+const PTYPE={residential:'مسکونی',commercial:'تجاری',office:'اداری',mixed:'مختلط (مسکونی–تجاری)',villa:'ویلایی / باغ‌ویلا',hotel:'اقامتی / هتل',industrial:'صنعتی / انبار'};
+const QUAL={low:.85,medium:1,high:1.35},QUALN={low:'اقتصادی',medium:'متوسط',high:'لوکس'};
+const ZONE={center:['مرکز / تهران و اطراف',1],near:['شهرهای نزدیک',1.06],remote:['مناطق دور / صعب‌العبور',1.15]};
+const SOIL={good:['مناسب',0],medium:['متوسط (نیاز به مطالعه ژئوتکنیک)',.03],poor:['ضعیف / سطح آب بالا',.08]};
+const ACC={easy:['آسان',0],medium:['متوسط',.015],hard:['دشوار / کوچه تنگ',.04]};
+const CTYPE={fixed:'مقطوع (بدون تعدیل)',adjustable:'با تعدیل',coef:'ضریب‌دار با تعدیل',direct:'امانی (مدیریت مستقیم)'};
+const MODEL={sale:'فروش',rent:'اجاره',mixed:'ترکیبی (فروش + اجاره)'};
+const OWN={buy:'خرید زمین',own:'زمین متعلق به کارفرما',partner:'مشارکت در ساخت (سهم مالک)'};
+
+/* ضرایب مصرف به‌ازای هر مترمربع زیربنای معادل: [بتنی، فلزی، بنایی] — قیمت‌ها صرفاً مرجع‌اند و باید تأیید شوند */
+const ITEMS=[
+ {k:'concrete',t:'بتن‌ریزی سازه‌ای',u:'m³',c:[.42,.18,.25],p:4800000,syn:['بتن']},
+ {k:'rebar',t:'میلگرد (آرماتور)',u:'kg',c:[52,10,22],p:48000,syn:['میلگرد','آرماتور','rebar']},
+ {k:'steel',t:'اسکلت فلزی (تأمین فولاد)',u:'kg',c:[0,62,0],p:62000,syn:['اسکلت فلزی','فولاد','تیرآهن','ورق']},
+ {k:'cement',t:'سیمان مصرفی (ملات و اندود)',u:'ton',c:[.10,.10,.12],p:3200000,syn:['سیمان']},
+ {k:'form',t:'قالب‌بندی (مصالح و ملحقات)',u:'m²',c:[1.6,.5,.9],p:120000,syn:['قالب','شمع']},
+ {k:'block',t:'دیوارچینی (بلوک / آجر)',u:'m²',c:[1.1,1.1,1.5],p:450000,syn:['بلوک','آجر','دیوارچینی','سفال']},
+ {k:'plaster',t:'اندود و نازک‌کاری',u:'m²',c:[2.4,2.4,2.8],p:150000,syn:['اندود','گچ','نازک کاری','نازک‌کاری']},
+ {k:'tile',t:'کفپوش، کاشی و سرامیک',u:'m²',c:[1,1,1],p:700000,fin:1,syn:['کاشی','سرامیک','کفپوش','پارکت']},
+ {k:'facade',t:'نمای ساختمان',u:'m²',c:[.55,.55,.55],p:1800000,fin:1,syn:['نمای','نما ']},
+ {k:'door',t:'درب و پنجره',u:'m²',c:[1,1,1],p:1200000,fin:1,syn:['درب','پنجره','نجاری','upvc']},
+ {k:'insul',t:'عایق‌کاری رطوبتی و حرارتی',u:'m²',c:[.45,.45,.45],p:200000,syn:['عایق','ایزوگام']},
+ {k:'elec',t:'تأسیسات برقی (مصالح)',u:'m²',c:[1,1,1],p:1800000,syn:['برق','سیم','کابل','روشنایی','الکتریک']},
+ {k:'mech',t:'تأسیسات مکانیکی (مصالح)',u:'m²',c:[1,1,1],p:2400000,syn:['مکانیک','لوله','گرمایش','سرمایش']}
+];
+const LABOR=[4.2,3.4,3.8];/* نفر-روز بر مترمربع */
+const EQUIP=[
+ {k:'crane',t:'جرثقیل و بالابر',h:[.10,.14,.06],r:2500000},
+ {k:'pump',t:'پمپ و ویبراتور بتن',h:[.03,.01,.02],r:6000000},
+ {k:'excav',t:'ماشین‌آلات خاکی و حمل نخاله',h:[.04,.04,.04],r:3500000}
+];
+
+const newState=()=>({
+ id:uid(),created:Date.now(),step:1,
+ p:{name:'',type:'residential',client:'',province:'تهران',city:'پردیس',address:''},
+ t:{floorArea:'',floorsAbove:'',floorsBelow:0,builtOverride:'',units:'',structure:'concrete',quality:'medium',efficiency:80},
+ l:{ownership:'buy',price:'',extraPct:3,sharePct:'',soil:'good',access:'easy',landArea:''},
+ docs:[],pending:[],facts:[],boqd:{},custom:[],prices:{},coef:{},equip:{},
+ m:{zone:'center',regionFactor:1,wage:2200000,crew:30,priceDate:''},
+ ind:{overhead:8,site:4,transport:3,design:6,contingency:5},
+ f:{loanPct:40,rate:28,term:36,discount:35,costInfl:30,priceInfl:30,tax:0},
+ inc:{model:'sale',price:'',rent:'',occ:90,rentYears:5,resPct:100,saleShare:60,presale:40,presaleStart:3,tail:6,other:0},
+ sch:{start:'',durOverride:''},
+ ct:{type:'adjustable',coef:1,adv:10,ret:5}
+});
+
+const allItems=S=>ITEMS.concat(S.custom.map(c=>({k:c.k,t:c.t,u:c.u,custom:1,qty:c.qty,p:0,c:[0,0,0],syn:[]})));
+const priceInfo=(S,it)=>{const x=S.prices[it.k];return(x&&x.price!=null)?x:{price:it.p,src:'default',ok:false}};
+const coefOf=(S,it)=>{const o=S.coef[S.t.structure];const v=o&&o[it.k];if(v!==undefined&&v!=='')return num(v);return it.c[SKEYS.indexOf(S.t.structure)]};
+const laborOf=S=>{const o=S.coef[S.t.structure];const v=o&&o.labor;return(v!==undefined&&v!=='')?num(v):LABOR[SKEYS.indexOf(S.t.structure)]};
+const getBoq=(S,k)=>{let t=0;for(const d in S.boqd)t+=num(S.boqd[d][k]);return t};
+
+/* ---------- IRR / NPV ---------- */
+function irrM(cf){
+ if(!cf.some(x=>x<0)||!cf.some(x=>x>0))return null;
+ const f=r=>cf.reduce((a,x,i)=>a+x/Math.pow(1+r,i),0);
+ let lo=-.5,hi=3,flo=f(lo),fhi=f(hi);
+ if(!isFinite(flo)||!isFinite(fhi)||flo*fhi>0)return null;
+ for(let i=0;i<200;i++){const m=(lo+hi)/2,fm=f(m);if(flo*fm<=0){hi=m;fhi=fm}else{lo=m;flo=fm}}
+ return(lo+hi)/2;
+}
+const annual=m=>m==null?null:Math.pow(1+m,12)-1;
+const npvOf=(cf,rm)=>cf.reduce((a,x,i)=>a+x/Math.pow(1+rm,i),0);
+
+/* ---------- موتور اصلی ---------- */
+function compute(S,ov){
+ ov=ov||{};
+ const o=Object.assign({priceMul:1,costMul:1,durMul:1,ciAdd:0,rateAdd:0,piAdd:0},ov);
+ const tr=ov.trace?[]:null;
+ const TR=(l,f,v,u)=>{if(tr)tr.push({l,f,v,u:u||''});return v};
+ const si=Math.max(0,SKEYS.indexOf(S.t.structure));
+ const fl=num(S.t.floorArea),fu=num(S.t.floorsAbove),fb=num(S.t.floorsBelow),bo=num(S.t.builtOverride);
+ const built=bo||fl*(fu+fb);
+ const eq=bo?bo:fl*fu+fl*fb*1.25;
+ const saleable=Math.max(0,bo?bo-fl*fb:fl*fu)*clamp(num(S.t.efficiency),0,100)/100;
+ TR('مساحت معادل ساخت',bo?'زیربنای استخراج‌شده از نقشه':'مساحت طبقه × (طبقات + ۱٫۲۵ × زیرزمین‌ها)',eq,'m²');
+ TR('مساحت قابل فروش/اجاره','(زیربنای روی زمین) × ضریب مفید',saleable,'m²');
+
+ const reg=num(S.m.regionFactor)||1,qual=QUAL[S.t.quality]||1;
+ const rows=[],missing=[],unconf=[];let mat=0;
+ for(const it of allItems(S)){
+  const per=it.custom?0:coefOf(S,it);
+  const b=getBoq(S,it.k);
+  const qty=b>0?b:(it.custom?num(it.qty):per*eq);
+  const pi=priceInfo(S,it);
+  const fq=it.fin?qual:1;
+  const price=pi.price*fq*reg*o.costMul;
+  const cost=qty*price;
+  rows.push({it,per,qty,base:pi.price,price,cost,src:pi.src,ok:pi.ok,fromBoq:b>0});
+  if(qty>0&&pi.price<=0)missing.push(it.t);else if(qty>0&&!pi.ok)unconf.push(it.t);
+  mat+=cost;
+  if(tr&&qty>0){
+   tr.push({l:it.t+' — مقدار',f:b>0?'جمع مقادیر فایل‌های متره':(it.custom?'ورودی دستی':fa(per,3)+' × '+fa(eq)+' m²'),v:qty,u:it.u});
+   tr.push({l:it.t+' — هزینه',f:'مقدار × قیمت('+fa(pi.base)+')'+(it.fin?' × ضریب کیفیت':'')+' × ضریب منطقه',v:cost,u:'تومان'});
+  }
+ }
+ const manDays=laborOf(S)*eq;
+ const labor=manDays*num(S.m.wage)*reg*o.costMul;
+ TR('نفر-روز کار',fa(laborOf(S),2)+' × مساحت معادل',manDays,'نفر-روز');
+ TR('هزینه دستمزد','نفر-روز × دستمزد روزانه × ضریب منطقه',labor,'تومان');
+ const eqRows=EQUIP.map(e=>{const hrs=e.h[si]*eq;const rate=S.equip[e.k]!=null&&S.equip[e.k]!==''?num(S.equip[e.k]):e.r;return{e,hrs,rate,cost:hrs*rate*o.costMul}});
+ const equip=sum(eqRows.map(x=>x.cost));
+ TR('هزینه ماشین‌آلات','Σ ساعت کار × نرخ ساعتی',equip,'تومان');
+ const direct=mat+labor+equip;
+ const soilAdd=direct*(SOIL[S.l.soil]?SOIL[S.l.soil][1]:0),accAdd=direct*(ACC[S.l.access]?ACC[S.l.access][1]:0);
+ const coef=num(S.ct.coef)||1;
+ const base=(direct+soilAdd+accAdd)*coef;
+ TR('هزینه مستقیم','مصالح + دستمزد + ماشین‌آلات',direct,'تومان');
+ TR('هزینه پایه پس از ضریب پیمان','(مستقیم + اثر خاک و دسترسی) × '+fa(coef,2),base,'تومان');
+ const I=S.ind;
+ const overhead=base*num(I.overhead)/100,site=base*num(I.site)/100,transport=mat*num(I.transport)/100,design=base*num(I.design)/100;
+ const contingency=(base+overhead+site+transport+design)*num(I.contingency)/100;
+ const cons0=base+overhead+site+transport+design+contingency;
+ TR('هزینه غیرمستقیم','سربار + تجهیز کارگاه + حمل‌ونقل + طراحی/پروانه + پیش‌بینی‌نشده',cons0-base,'تومان');
+ TR('هزینه ساخت (به قیمت روز)','پایه + غیرمستقیم',cons0,'تومان');
+
+ const crew=Math.max(1,num(S.m.crew));
+ const durAuto=Math.max(6,Math.ceil(manDays/(crew*26*.85)));
+ const D=Math.max(1,Math.round((num(S.sch.durOverride)||durAuto)*o.durMul));
+ TR('مدت اجرا',num(S.sch.durOverride)?'ورودی کاربر':'نفر-روز ÷ (نفرات × ۲۶ روز × ۰٫۸۵)',D,'ماه');
+
+ const ci=(num(S.f.costInfl)+o.ciAdd)/100,pi_=(num(S.f.priceInfl)+o.piAdd)/100;
+ const escOn=S.ct.type!=='fixed';
+ const escC=t=>escOn?Math.pow(1+ci,t/12):1,escP=t=>Math.pow(1+pi_,t/12);
+ const tail=Math.max(0,Math.round(num(S.inc.tail))),H=Math.max(0,Math.round(num(S.inc.rentYears)*12));
+ const model=S.inc.model;
+ const saleFrac=model==='sale'?1:model==='rent'?0:clamp(num(S.inc.saleShare)/100,0,1),rentFrac=1-saleFrac;
+ const T=D+Math.max(tail,rentFrac>0?H:0,4);
+ const Z=()=>new Array(T+1).fill(0);
+ const cost=Z(),land=Z(),rev=Z(),draws=Z(),rep=Z(),intr=Z(),cArr=Z();
+
+ /* هزینه ساخت: منحنی S + تعدیل + پیش‌پرداخت و حسن‌انجام‌کار */
+ let sw=0;const w=[];for(let i=1;i<=D;i++){w[i]=Math.sin(Math.PI*(i-.5)/D);sw+=w[i]}
+ for(let i=1;i<=D;i++)cArr[i]=cons0*w[i]/sw*escC(i);
+ const totC=sum(cArr);
+ const direct_=S.ct.type==='direct';
+ const adv=direct_?0:clamp(num(S.ct.adv)/100,0,.5),ret=direct_?0:clamp(num(S.ct.ret)/100,0,.3);
+ cost[0]+=adv*totC;
+ for(let i=1;i<=D;i++)cost[i]+=cArr[i]*(1-adv-ret);
+ cost[Math.min(T,D+3)]+=ret*totC;
+ TR('هزینه ساخت با تعدیل تورم','Σ(هزینه ماهانه × (۱+تورم)^(t/12))',totC,'تومان');
+
+ /* زمین */
+ const own=S.l.ownership;
+ const landCost=own==='partner'?0:num(S.l.price)*(own==='buy'?1+num(S.l.extraPct)/100:1);
+ const share=own==='partner'?clamp(num(S.l.sharePct)/100,0,1):0;
+ land[0]=landCost;
+ TR('هزینه زمین',own==='partner'?'مشارکت: هزینه نقدی ندارد؛ سهم مالک از واحدها کسر می‌شود':'قیمت زمین'+(own==='buy'?' × (۱+هزینه انتقال)':''),landCost,'تومان');
+
+ /* درآمد */
+ const netSale=saleable*(1-share);
+ const price0=num(S.inc.price)*o.priceMul;
+ const saleRev0=netSale*saleFrac*price0+num(S.inc.other)*saleFrac*o.priceMul;
+ if(saleRev0>0){
+  const pre=saleRev0*clamp(num(S.inc.presale)/100,0,1);
+  const st0=Math.min(D,Math.max(1,Math.round(num(S.inc.presaleStart)||1)));
+  const nPre=D-st0+1;
+  for(let t=st0;t<=D;t++)rev[t]+=pre/nPre*escP(t);
+  const post=saleRev0-pre,nPost=Math.max(1,tail);
+  for(let k=1;k<=nPost;k++)rev[D+k]+=post/nPost*escP(D+k);
+ }
+ if(rentFrac>0&&H>0){
+  const rentM=netSale*rentFrac*num(S.inc.rent)*clamp(num(S.inc.occ)/100,0,1);
+  for(let k=1;k<=H;k++)rev[D+k]+=rentM*escP(D+k);
+  rev[D+H]+=netSale*rentFrac*price0*clamp(num(S.inc.resPct)/100,0,3)*escP(D+H);
+ }
+ TR('درآمد برنامه‌ریزی‌شده (به قیمت روز)','مساحت خالص × قیمت (و اجاره/ارزش پایانی)',saleRev0+(rentFrac>0?netSale*rentFrac*(num(S.inc.rent)*clamp(num(S.inc.occ)/100,0,1)*H+price0*clamp(num(S.inc.resPct)/100,0,3)):0),'تومان');
+
+ /* تأمین مالی */
+ const lf=clamp(num(S.f.loanPct)/100,0,1),rM=(num(S.f.rate)+o.rateAdd)/100/12;
+ let bal=0,peakLoan=0;
+ for(let t=0;t<=T;t++){
+  intr[t]=bal*rM;
+  draws[t]=lf*cost[t];bal+=draws[t];
+  if(t>D&&bal>0){const pay=Math.min(bal,Math.max(0,rev[t]-intr[t]));rep[t]=pay;bal-=pay}
+  peakLoan=Math.max(peakLoan,bal);
+ }
+ if(bal>0){rep[T]+=bal;bal=0}
+ const interest=sum(intr);
+ TR('هزینه مالی (سود تسهیلات)','Σ مانده وام × نرخ ماهانه',interest,'تومان');
+
+ /* جریان نقدی */
+ const revenue=sum(rev),costSum=sum(cost)+landCost,pretax=revenue-costSum-interest;
+ const tax=pretax>0?pretax*clamp(num(S.f.tax),0,60)/100:0;
+ const totalCost=costSum+interest+tax,profit=revenue-totalCost;
+ TR('مالیات بر سود','سود قبل از مالیات × نرخ مالیات (در پایان پروژه)',tax,'تومان');
+ const uCF=Z(),eCF=Z(),cum=Z();let run=0;
+ for(let t=0;t<=T;t++){uCF[t]=rev[t]-cost[t]-land[t]-(t===T?tax:0);eCF[t]=uCF[t]+draws[t]-rep[t]-intr[t];run+=eCF[t];cum[t]=run}
+ const dr=num(S.f.discount)/100,rm=Math.pow(1+dr,1/12)-1;
+ const irrE=annual(irrM(eCF)),irrP=annual(irrM(uCF));
+ const npvE=npvOf(eCF,rm),npvP=npvOf(uCF,rm);
+ const minC=Math.min(0,...cum),peakEq=-minC;
+ let pb=null;const iMin=cum.indexOf(minC);
+ for(let t=Math.max(iMin,0);t<=T;t++){if(cum[t]>=0&&minC<0){pb=t;break}}
+ let opp=0;for(let t=1;t<=T;t++)opp+=Math.max(0,-cum[t-1])*rm;
+ const m={revenue,costSum,interest,tax,totalCost,profit,margin:revenue>0?profit/revenue:null,roi:totalCost>0?profit/totalCost:null,
+  peakEq,eqMult:peakEq>0?(peakEq+profit)/peakEq:null,npvE,npvP,irrE,irrP,payback:pb,opp,peakLoan,
+  escImpact:totC-cons0,cons0,totC,coverPct:revenue>0?totalCost/revenue:null};
+ TR('سود خالص','درآمد − (زمین + ساخت + هزینه مالی)',profit,'تومان');
+ TR('NPV سرمایه‌گذار','Σ جریان نقدی ÷ (۱+نرخ تنزیل ماهانه)^t',npvE,'تومان');
+ TR('IRR سالانه سرمایه‌گذار','نرخی که NPV را صفر می‌کند (ماهانه → سالانه)',irrE,'');
+ TR('ROI','سود خالص ÷ هزینه تمام‌شده',m.roi,'');
+ const breakdown=[['مصالح',mat],['دستمزد',labor],['ماشین‌آلات',equip],['اثر خاک و دسترسی',soilAdd+accAdd],['اثر ضریب پیمان',base-(direct+soilAdd+accAdd)],
+  ['سربار و تجهیز کارگاه',overhead+site],['حمل‌ونقل',transport],['طراحی، پروانه و نظارت',design],['پیش‌بینی‌نشده',contingency],
+  ['اثر تورم ساخت',m.escImpact],['زمین',landCost],['هزینه مالی',interest],['مالیات بر سود',tax]];
+ return{areas:{built,eq,saleable,netSale,share},rows,eqRows,mat,labor,equip,direct,soilAdd,accAdd,base,overhead,site,transport,design,contingency,cons0,
+  manDays,D,durAuto,T,rev,cost,land,eCF,uCF,cum,draws,rep,intr,m,missing,unconf,breakdown,landCost,trace:tr,tail,H};
+}
+
+function breakEven(S){
+ const f=x=>compute(S,{priceMul:x}).m.profit;
+ if(!(num(S.inc.price)>0))return null;
+ let lo=.05,hi=6;if(f(hi)<0)return null;if(f(lo)>0)return lo;
+ for(let i=0;i<40;i++){const mid=(lo+hi)/2;if(f(mid)>=0)hi=mid;else lo=mid}
+ return hi;
+}
+const SCEN=[
+ {n:'خوش‌بینانه',o:{priceMul:1.10,costMul:.95,durMul:.9,ciAdd:-5,rateAdd:-2,piAdd:3}},
+ {n:'پایه',o:{}},
+ {n:'بدبینانه',o:{priceMul:.90,costMul:1.15,durMul:1.25,ciAdd:10,rateAdd:4,piAdd:-5}}
+];
+const SENS=[
+ ['قیمت فروش / اجاره',[[-20,{priceMul:.8}],[-10,{priceMul:.9}],[10,{priceMul:1.1}],[20,{priceMul:1.2}]],'٪'],
+ ['قیمت مصالح و دستمزد',[[-10,{costMul:.9}],[10,{costMul:1.1}],[20,{costMul:1.2}],[30,{costMul:1.3}]],'٪'],
+ ['تورم ساخت (امتیاز درصد)',[[-10,{ciAdd:-10}],[10,{ciAdd:10}],[20,{ciAdd:20}]],'pt'],
+ ['مدت اجرا',[[-10,{durMul:.9}],[20,{durMul:1.2}],[50,{durMul:1.5}]],'٪'],
+ ['نرخ سود تسهیلات (امتیاز درصد)',[[-5,{rateAdd:-5}],[5,{rateAdd:5}],[10,{rateAdd:10}]],'pt']
+];
+
+/* ---------- تحلیل پیشرفته: مونت‌کارلو، تورنادو، گانت ---------- */
+function rng(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const tri=(r,a,m,b)=>{const u=r(),c=(m-a)/(b-a);return u<c?a+Math.sqrt(u*(b-a)*(m-a)):b-Math.sqrt((1-u)*(b-a)*(b-m))};
+function monteCarlo(S,n){
+ n=n||800;const r=rng(12345),dr=num(S.f.discount)/100,pr=[],ir=[];
+ for(let i=0;i<n;i++){
+  const o={priceMul:tri(r,.85,1,1.12),costMul:tri(r,.92,1,1.25),durMul:tri(r,.9,1,1.4),ciAdd:tri(r,-5,0,15),rateAdd:tri(r,-2,0,6),piAdd:tri(r,-8,0,6)};
+  const m=compute(S,o).m;pr.push(m.profit);ir.push(m.irrE);
+ }
+ const s=pr.slice().sort((a,b)=>a-b),q=p=>s[Math.min(s.length-1,Math.floor(p*s.length))];
+ return{n,pr,p10:q(.1),p50:q(.5),p90:q(.9),mean:sum(pr)/n,loss:pr.filter(x=>x<0).length/n,low:ir.filter(x=>x==null||x<dr).length/n};
+}
+function hist(pr){
+ const mn=Math.min(...pr),mx=Math.max(...pr),B=24,bw=(mx-mn)/B||1,c=new Array(B).fill(0);
+ pr.forEach(v=>c[Math.min(B-1,Math.floor((v-mn)/bw))]++);
+ const W=700,H=190,p=24,mc=Math.max(...c),x=i=>p+(W-2*p)*i/B;
+ const zero=(mn<0&&mx>0)?p+(W-2*p)*(-mn)/(mx-mn):null;
+ return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;direction:ltr">'+c.map((v,i)=>{const mid=mn+(i+.5)*bw,h=(H-2*p)*v/mc;return '<rect x="'+(x(i)+1).toFixed(1)+'" y="'+(H-p-h).toFixed(1)+'" width="'+((W-2*p)/B-2).toFixed(1)+'" height="'+h.toFixed(1)+'" fill="'+(mid<0?'#e0604c':'#35b27a')+'" opacity=".75"/>'}).join('')+
+ (zero!=null?'<line x1="'+zero+'" x2="'+zero+'" y1="6" y2="'+(H-p)+'" stroke="#d8ae4f" stroke-dasharray="4"/>':'')+
+ '<text x="'+p+'" y="'+(H-6)+'" fill="#8f9bb5" font-size="11">'+money(mn)+'</text><text x="'+(W-p)+'" y="'+(H-6)+'" fill="#8f9bb5" font-size="11" text-anchor="end">'+money(mx)+'</text></svg>';
+}
+function tornado(S,base){
+ const rows=SENS.map(([lab,list])=>{const ps=list.map(([d,o])=>compute(S,o).m.profit);return{lab,lo:Math.min(...ps,base),hi:Math.max(...ps,base)}}).sort((a,b)=>(b.hi-b.lo)-(a.hi-a.lo));
+ const mn=Math.min(...rows.map(r=>r.lo)),mx=Math.max(...rows.map(r=>r.hi)),W=700,L=190,p=10,rh=30,H=rows.length*rh+20;
+ const x=v=>L+(W-L-p)*(v-mn)/((mx-mn)||1);
+ return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;direction:ltr">'+rows.map((r,i)=>{
+  const y=10+i*rh;
+  return '<text x="'+(L-8)+'" y="'+(y+17)+'" fill="#e8edf7" font-size="12" text-anchor="end">'+r.lab+'</text>'+
+  '<rect x="'+x(r.lo).toFixed(1)+'" y="'+y+'" width="'+Math.max(0,x(base)-x(r.lo)).toFixed(1)+'" height="20" fill="#e0604c" opacity=".8" rx="3"/>'+
+  '<rect x="'+x(base).toFixed(1)+'" y="'+y+'" width="'+Math.max(0,x(r.hi)-x(base)).toFixed(1)+'" height="20" fill="#35b27a" opacity=".8" rx="3"/>'+
+  '<text x="'+(x(r.lo)-4).toFixed(1)+'" y="'+(y+15)+'" fill="#8f9bb5" font-size="10.5" text-anchor="end">'+money(r.lo)+'</text><text x="'+(x(r.hi)+4).toFixed(1)+'" y="'+(y+15)+'" fill="#8f9bb5" font-size="10.5">'+money(r.hi)+'</text>';
+ }).join('')+'<line x1="'+x(base)+'" x2="'+x(base)+'" y1="4" y2="'+(H-6)+'" stroke="#d8ae4f" stroke-dasharray="4"/></svg>';
+}
+const PH=[['آماده‌سازی و خاکبرداری',0,.12],['پی و اسکلت',.08,.5],['دیوارچینی و سقف‌ها',.35,.7],['تأسیسات',.45,.85],['نازک‌کاری و نما',.55,.95],['محوطه و تحویل',.88,1]];
+function gantt(R){
+ return '<div class="gt">'+PH.map(([n,s,e])=>'<span>'+n+' <small style="color:var(--mut)">ماه '+fa(Math.max(1,Math.round(R.D*s)))+'–'+fa(Math.round(R.D*e))+'</small></span><div class="tr"><i style="right:'+(s*100)+'%;width:'+((e-s)*100)+'%"></i></div>').join('')+'</div><small style="color:var(--mut)">الگوی استاندارد تقسیم زمان بر پایه مدت کل اجرا؛ جایگزین برنامه‌ریزی تفصیلی نیست.</small>';
+}
+
+/* ---------- استخراج اطلاعات از متن نقشه (PDF / OCR) ---------- */
+const FACTS=[
+ ['l.landArea','مساحت زمین',/(?:مساحت|سطح)\s*(?:زمین|عرصه|قطعه)[^\d]{0,20}([\d,.٬٫]+)/g,20,1e6],
+ ['t.builtOverride','زیربنای کل',/(?:زیر\s?بنا(?:ی)?\s*(?:کل|ناخالص|مفید)?|جمع\s*زیر\s?بنا)[^\d]{0,20}([\d,.٬٫]+)/g,50,1e6],
+ ['t.floorArea','مساحت هر طبقه',/(?:مساحت|سطح)\s*(?:هر\s*)?طبقه[^\d]{0,20}([\d,.٬٫]+)/g,20,1e5],
+ ['t.floorsAbove','تعداد طبقات',/(\d{1,2})\s*طبقه(?!\s*(?:زیرزمین|منفی))/g,1,60],
+ ['t.floorsBelow','طبقات زیرزمین',/(\d)\s*(?:طبقه\s*)?(?:زیرزمین|پارکینگ\s*زیرزمین)|زیرزمین\s*:?\s*(\d)/g,1,6],
+ ['t.units','تعداد واحد',/(\d{1,3})\s*واحد/g,1,500]
+];
+function extractFacts(S,text,doc){
+ const t=norm(text);let n=0;S.facts=S.facts||[];
+ for(const[k,label,re,lo,hi]of FACTS){
+  const seen=new Set();re.lastIndex=0;let m;
+  while((m=re.exec(t))&&seen.size<3){
+   const v=num(m[1]||m[2]);
+   if(!(v>=lo&&v<=hi)||seen.has(v))continue;seen.add(v);
+   if(num(get(S,k))===v||S.facts.some(f=>f.k===k&&f.value===v))continue;
+   S.facts.push({id:uid(),k,label,value:v,doc:doc.name,ctx:t.slice(Math.max(0,m.index-15),m.index+m[0].length+10)});n++;
+  }
+ }
+ return n;
+}
+
+function risksOf(S,R,P,mc){
+ const m=R.m,out=[];let score=0;
+ const add=(w,l,t)=>{score+=w;out.push({l,t})};
+ const dr=num(S.f.discount)/100;
+ if(R.missing.length)add(12,'hi','برای '+fa(R.missing.length)+' قلم قیمت معتبر وجود ندارد؛ نتایج ناقص است.');
+ if(R.unconf.length)add(8,'md',fa(R.unconf.length)+' قلم با قیمت مرجع تأییدنشده محاسبه شده است.');
+ if(!S.docs.some(d=>d.cat.indexOf('plan')===0))add(5,'lo','متره بر پایه ضرایب فنی است و نقشه‌ای بارگذاری نشده.');
+ if(m.revenue>0){
+  if(m.margin!==null&&m.margin<.10)add(20,'hi','حاشیه سود کمتر از ۱۰٪ است.');
+  else if(m.margin!==null&&m.margin<.20)add(10,'md','حاشیه سود بین ۱۰ تا ۲۰ درصد است و ظرفیت تحمل شوک قیمتی کم است.');
+  if(m.irrE===null||m.irrE<dr)add(20,'hi','بازده سالانه (IRR) کمتر از نرخ تنزیل ('+fa(dr*100)+'٪) است.');
+  if(P&&P.m.profit<0)add(15,'hi','در سناریوی بدبینانه پروژه زیان‌ده می‌شود.');
+ }
+ if(num(S.f.loanPct)>60)add(10,'md','سهم تسهیلات از هزینه ساخت بیش از ۶۰٪ است.');
+ if(m.totalCost>0&&m.interest/m.totalCost>.12)add(10,'md','هزینه مالی بیش از ۱۲٪ هزینه تمام‌شده است.');
+ if(num(S.f.loanPct)>0&&R.T>num(S.f.term))add(10,'md','مدت پروژه ('+fa(R.T)+' ماه) از مدت بازپرداخت تسهیلات ('+fa(num(S.f.term))+' ماه) بیشتر است.');
+ if(num(S.f.costInfl)>num(S.f.priceInfl))add(10,'md','تورم هزینه‌های ساخت بیشتر از رشد قیمت فروش فرض شده است.');
+ if(S.ct.type==='fixed'&&num(S.f.costInfl)>25)add(6,'md','قرارداد مقطوع در تورم بالا ریسک ادعای پیمانکار یا توقف کار دارد.');
+ if(mc&&mc.loss>.25)add(12,'hi','احتمال زیان‌دهی در شبیه‌سازی مونت‌کارلو '+pct(mc.loss,0)+' است.');
+ else if(mc&&mc.loss>.10)add(6,'md','احتمال زیان‌دهی در شبیه‌سازی مونت‌کارلو '+pct(mc.loss,0)+' است.');
+ if(R.D>36)add(8,'md','مدت اجرا بیش از ۳۶ ماه است.');
+ if(S.l.soil==='poor'||S.l.access==='hard')add(5,'lo','شرایط خاک یا دسترسی دشوار است و احتمال افزایش هزینه وجود دارد.');
+ score=Math.min(100,score);
+ const lvl=score<25?['کم','ok']:score<50?['متوسط','warn']:score<75?['زیاد','err']:['بسیار زیاد','err'];
+ return{score,lvl,list:out};
+}
+
+function validate(S,R){
+ const v=[],add=(s,l,m)=>v.push({s,l,m});
+ if(!S.p.name.trim())add(1,'err','نام پروژه وارد نشده');
+ if(!S.p.province.trim())add(1,'err','موقعیت جغرافیایی (استان) مشخص نیست');
+ if(!(num(S.t.builtOverride)>0)){
+  if(!(num(S.t.floorArea)>0))add(1,'err','مساحت هر طبقه (یا زیربنای نقشه) وارد نشده');
+  if(!(num(S.t.floorsAbove)>0))add(1,'err','تعداد طبقات روی زمین وارد نشده');
+ }
+ if(!(num(S.t.efficiency)>0&&num(S.t.efficiency)<=100))add(1,'err','ضریب مفید باید بین ۱ تا ۱۰۰ باشد');
+ if(S.l.ownership==='partner'){if(!(num(S.l.sharePct)>0))add(1,'err','سهم مالک زمین در مشارکت وارد نشده')}
+ else if(!(num(S.l.price)>0))add(1,'err','قیمت زمین وارد نشده');
+ if(!S.docs.some(d=>d.cat.indexOf('plan')===0))add(2,'warn','نقشه‌ای بارگذاری نشده؛ مقادیر از ضرایب فنی برآورد می‌شوند');
+ if(S.pending.length)add(2,'warn',fa(S.pending.length)+' ردیف مبهم منتظر تأیید شماست');
+ if(S.facts&&S.facts.length)add(2,'warn',fa(S.facts.length)+' مقدار استخراج‌شده از نقشه منتظر تأیید است');
+ if(R.missing.length)add(3,'err','قیمت '+fa(R.missing.length)+' قلم موجود نیست (استعلام یا ورود دستی): '+R.missing.slice(0,3).join('، ')+(R.missing.length>3?'…':''));
+ if(R.unconf.length)add(3,'warn','قیمت '+fa(R.unconf.length)+' قلم هنوز تأیید نشده');
+ if(!(num(S.m.wage)>0))add(3,'err','دستمزد روزانه وارد نشده');
+ if(!(num(S.m.crew)>0))add(3,'err','تعداد نیروی کارگاه وارد نشده');
+ if(R.areas.eq<=0)add(4,'err','محاسبات مهندسی به مساحت و تعداد طبقات نیاز دارد');
+ const md=S.inc.model;
+ if(md!=='rent'&&!(num(S.inc.price)>0))add(5,'err','قیمت فروش هر مترمربع وارد نشده');
+ if(md!=='sale'&&!(num(S.inc.rent)>0))add(5,'err','اجاره ماهانه هر مترمربع وارد نشده');
+ if(num(S.f.loanPct)>0&&!(num(S.f.rate)>0))add(5,'err','نرخ سود تسهیلات وارد نشده');
+ if(!(num(S.f.discount)>0))add(5,'err','نرخ تنزیل (هزینه فرصت سرمایه) وارد نشده');
+ if(!pj(S.sch.start))add(5,'warn','تاریخ شروع (شمسی) وارد نشده؛ زمان‌بندی فقط بر پایه ماه است');
+ return v;
+}
+
+/* ---------- ورود فایل‌ها (CSV / Excel) ---------- */
+function parseCSV(t){
+ t=t.replace(/^\ufeff/,'');
+ const first=t.split(/\r?\n/)[0]||'';
+ const d=first.indexOf('\t')>=0?'\t':(first.split(';').length>first.split(',').length?';':',');
+ const rows=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){
+  const ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+  else if(ch==='"')q=true;
+  else if(ch===d){r.push(c);c=''}
+  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);c='';rows.push(r);r=[]}
+  else c+=ch;
+ }
+ if(c!==''||r.length){r.push(c);rows.push(r)}
+ return rows.filter(x=>x.some(y=>String(y).trim()!==''));
+}
+const COLS=[['price',['قیمت','بها','فی ','نرخ','price','rate','fee']],['qty',['مقدار','متره','تعداد','qty','quant']],['unit',['واحد','unit']],['code',['کد','شماره','code']],['title',['شرح','عنوان','نام','کار','title','desc','item']]];
+function ingest(S,rows,doc){
+ let hi=-1,map={};
+ for(let i=0;i<Math.min(15,rows.length);i++){
+  const m={};
+  rows[i].forEach((c,j)=>{const s=norm(c)+' ';if(!s.trim())return;for(const[k,ws]of COLS){if(m[k]==null&&ws.some(w=>s.indexOf(w)>=0)){m[k]=j;break}}});
+  if(m.title!=null&&(m.qty!=null||m.price!=null)){hi=i;map=m;break}
+ }
+ if(hi<0)return 'ستون‌های «شرح» و «مقدار/قیمت» شناسایی نشد';
+ let np=0,nq=0,nd=0;const seen={};const boq=S.boqd[doc.id]=S.boqd[doc.id]||{};
+ for(const r of rows.slice(hi+1)){
+  const title=String(r[map.title]==null?'':r[map.title]).trim();if(!title)continue;
+  const qty=num(r[map.qty]),price=num(r[map.price]);if(!(qty>0)&&!(price>0))continue;
+  const unit=map.unit!=null?String(r[map.unit]||'').trim():'';
+  const sig=norm(title)+'|'+qty+'|'+price;if(seen[sig]){nd++;continue}seen[sig]=1;/* حذف ردیف تکراری */
+  const nt=norm(title)+' ';
+  let cands=ITEMS.filter(it=>it.syn.some(w=>nt.indexOf(norm(w))>=0)),fuzzy=false;
+  if(!cands.length){
+   const tk=new Set(nt.split(/[\s\-_/()]+/).filter(x=>x.length>2));let best=0,bi=null;
+   ITEMS.forEach(it=>{const ik=new Set(norm(it.t).split(/[\s\-_/()]+/).filter(x=>x.length>2));const inter=Array.from(tk).filter(x=>ik.has(x)).length;const sc=inter/Math.max(1,new Set(Array.from(tk).concat(Array.from(ik))).size);if(sc>best){best=sc;bi=it}});
+   if(best>=.3&&bi){cands=[bi];fuzzy=true}
+  }
+  if(cands.length===1&&!fuzzy)applyRow(S,cands[0].k,qty,price,doc.id)&&(price>0&&np++,qty>0&&nq++);
+  else S.pending.push({id:uid(),title,unit,qty,price,doc:doc.id,docName:doc.name,fuzzy,cands:cands.map(c=>c.k)});
+ }
+ return fa(np)+' قیمت، '+fa(nq)+' متره، '+fa(S.pending.filter(p=>p.doc===doc.id).length)+' مورد مبهم'+(nd?('، '+fa(nd)+' ردیف تکراری حذف شد'):'');
+}
+function applyRow(S,k,qty,price,docId){
+ if(price>0)S.prices[k]={price,src:'list',ok:true};
+ if(qty>0){const b=S.boqd[docId]=S.boqd[docId]||{};b[k]=(b[k]||0)+qty}
+ return true;
+}
+
+/* ===================================================================
+   رابط کاربری
+   =================================================================== */
+let DB,S,CUR,VAL,LASTMC=null;
+const KEY='eskan_intelligence_v1';
+const STEPS=[['شناخت پروژه','نوع پروژه، موقعیت، ظرفیت و مشخصات اولیه'],['دریافت مدارک','نقشه‌ها، فایل‌های Excel، فهرست‌بها و اسناد فنی'],['اطلاعات بازار','قیمت مصالح، دستمزد، تجهیزات و هزینه‌های منطقه‌ای'],['محاسبات مهندسی','متره، مقادیر، مصالح، نیروی انسانی و زمان اجرا'],['محاسبات مالی','سرمایه، هزینه‌ها، درآمد، تأمین مالی و جریان نقدی'],['تحلیل نهایی','سودآوری، ریسک، سناریوها و گزارش توجیه اقتصادی']];
+const $=(s,r)=>(r||document).querySelector(s);
+const $$=(s,r)=>Array.from((r||document).querySelectorAll(s));
+
+function load(){
+ try{DB=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){DB=null}
+ if(!DB||!DB.projects||!DB.cur||!DB.projects[DB.cur]){const s=newState();DB={cur:s.id,projects:{[s.id]:s}}}
+ S=DB.projects[DB.cur];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){toast('ذخیره‌سازی محلی ممکن نشد (حافظه پر است؟)')}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;(document.querySelector('dialog[open]')||document.body).appendChild(d);setTimeout(()=>d.remove(),2800)}
+
+/* ---------- فیلدها ---------- */
+function fld(l,k,o){
+ o=o||{};const v=get(S,k),t=o.t||'text';let inp;
+ if(t==='sel')inp='<select data-k="'+k+'"'+(o.rr?' data-rr="1"':'')+'>'+o.opts.map(([a,b])=>'<option value="'+esc(a)+'"'+(String(v)===String(a)?' selected':'')+'>'+esc(b)+'</option>').join('')+'</select>';
+ else if(t==='num')inp='<input data-k="'+k+'" data-t="num" inputmode="decimal" value="'+(v===''||v==null?'':esc(v))+'" placeholder="'+esc(o.ph||'')+'"'+(o.rr?' data-rr="1"':'')+'>';
+ else inp='<input data-k="'+k+'" value="'+esc(v)+'" placeholder="'+esc(o.ph||'')+'">';
+ return '<label class="f'+(o.w?' w2':'')+'"><span>'+esc(l)+(o.req?'<b class="rq">*</b>':'')+'</span>'+inp+(o.u?'<em>'+o.u+'</em>':'')+(o.h?'<small>'+esc(o.h)+'</small>':'')+'</label>';
+}
+const ents=o=>Object.entries(o);
+const entsN=o=>Object.entries(o).map(([k,v])=>[k,v[0]]);
+const live=n=>'<div data-live="'+n+'">'+LIVE[n]()+'</div>';
+
+/* ---------- بخش‌های زنده ---------- */
+const LIVE={
+ derived(){
+  const a=CUR.areas,la=num(S.l.landArea);
+  return '<div class="note"><b>مقادیر استخراج‌شده:</b> زیربنای کل '+fa(a.built)+' m² · مساحت معادل ساخت '+fa(a.eq)+' m² · قابل فروش/اجاره '+fa(a.saleable)+' m²'+(a.share>0?' · پس از کسر سهم مالک '+fa(a.netSale)+' m²':'')+(la>0&&a.built>0?' · تراکم ساختمانی ≈ '+fa(a.built/la*100)+'٪':'')+'</div>';
+ },
+ priceStat(){
+  const r=CUR.rows.filter(x=>x.qty>0);
+  const miss=r.filter(x=>x.base<=0).length,unc=r.filter(x=>x.base>0&&!x.ok).length,ok=r.length-miss-unc;
+  return '<div class="chips"><span class="chip">تأییدشده: <b>'+fa(ok)+'</b></span><span class="chip" style="color:var(--warn)">تأییدنشده: <b>'+fa(unc)+'</b></span><span class="chip" style="color:var(--err)">بدون قیمت: <b>'+fa(miss)+'</b></span></div>';
+ },
+ engOut(){
+  const R=CUR,m=R.m;
+  const rows=R.rows.filter(x=>x.qty>0||x.it.custom).map(x=>'<tr><td>'+esc(x.it.t)+(x.fromBoq?' <span class="badge ok">از متره فایل</span>':'')+'</td><td>'+x.it.u+'</td><td class="num">'+fa(x.qty,1)+'</td><td class="num">'+fa(x.price)+'</td><td class="num">'+money(x.cost)+'</td></tr>').join('');
+  const eqr=R.eqRows.map(x=>'<tr><td>'+esc(x.e.t)+'</td><td>ساعت</td><td class="num">'+fa(x.hrs,0)+'</td><td class="num">'+fa(x.rate)+'</td><td class="num">'+money(x.cost)+'</td></tr>').join('');
+  const bd=R.breakdown.filter(b=>['زمین','هزینه مالی','مالیات بر سود'].indexOf(b[0])<0).map(b=>'<tr><td>'+b[0]+'</td><td class="num">'+money(b[1])+'</td><td class="num">'+pct(R.m.cons0>0?b[1]/R.m.cons0:null)+'</td></tr>').join('');
+  return '<div class="kpis"><div class="kpi g"><small>هزینه ساخت (به قیمت روز)</small><b>'+money(m.cons0)+'</b></div><div class="kpi"><small>مدت اجرا</small><b>'+fa(R.D)+' ماه</b></div><div class="kpi"><small>نفر-روز کار</small><b>'+fa(R.manDays)+'</b></div><div class="kpi"><small>هزینه هر m² معادل</small><b>'+(R.areas.eq>0?money(m.cons0/R.areas.eq):'—')+'</b></div></div>'+
+  '<div class="card"><h3>متره و برآورد مصالح</h3><div class="tw"><table class="t"><tr><th>شرح</th><th>واحد</th><th>مقدار</th><th>قیمت مؤثر</th><th>هزینه (تومان)</th></tr>'+rows+'<tr><td colspan="4">جمع مصالح</td><td class="num">'+money(R.mat)+'</td></tr>'+
+  '<tr><td>دستمزد نیروی انسانی</td><td>نفر-روز</td><td class="num">'+fa(R.manDays)+'</td><td class="num">'+fa(num(S.m.wage)*(num(S.m.regionFactor)||1))+'</td><td class="num">'+money(R.labor)+'</td></tr>'+eqr+'<tr class="tot"><td colspan="4">جمع هزینه مستقیم</td><td class="num">'+money(R.direct)+'</td></tr></table></div></div>'+
+  '<div class="card"><h3>ترکیب هزینه ساخت</h3><div class="tw"><table class="t"><tr><th>جزء</th><th>مبلغ (تومان)</th><th>سهم</th></tr>'+bd+'<tr class="tot"><td>هزینه ساخت</td><td class="num">'+money(m.cons0)+'</td><td></td></tr></table></div></div>';
+ },
+ finOut(){
+  const R=CUR,m=R.m,dr=num(S.f.discount)/100;
+  const cls=m.profit>0?'ok':'err';
+  const st=S.sch.start;
+  return '<div class="kpis"><div class="kpi"><small>هزینه تمام‌شده</small><b>'+money(m.totalCost)+'</b></div><div class="kpi"><small>درآمد کل</small><b>'+money(m.revenue)+'</b></div><div class="kpi '+cls+'"><small>سود خالص</small><b>'+money(m.profit)+'</b></div><div class="kpi '+((m.irrE!=null&&m.irrE>=dr)?'ok':'warn')+'"><small>IRR سالانه</small><b>'+pct(m.irrE)+'</b></div></div>'+
+  '<div class="note">مدت اجرا <b>'+fa(R.D)+'</b> ماه · پایان جریان نقدی <b>'+fa(R.T)+'</b> ماه'+(pj(st)?' · شروع <b>'+faStr(st)+'</b> · پایان ساخت <b>'+addM(st,R.D)+'</b> · پایان تحلیل <b>'+addM(st,R.T)+'</b>':'')+' · حداکثر نیاز سرمایه آورده <b>'+money(m.peakEq)+'</b></div><div class="card"><h3>برنامه زمانی تقریبی</h3>'+gantt(R)+'</div>';
+ }
+};
+function refreshLive(){$$('[data-live]').forEach(el=>{const f=LIVE[el.dataset.live];if(f)el.innerHTML=f()})}
+
+/* ---------- مراحل ---------- */
+function stepProject(){
+ return '<div class="card"><h3>مشخصات عمومی</h3><div class="fg">'+
+ fld('نام پروژه','p.name',{req:1,ph:'مثلاً: مجتمع مسکونی پردیس فاز ۲'})+fld('نوع پروژه','p.type',{t:'sel',opts:ents(PTYPE)})+fld('کارفرما','p.client')+fld('استان','p.province',{req:1})+fld('شهر / منطقه','p.city')+fld('آدرس / پلاک ثبتی','p.address',{w:1})+'</div></div>'+
+ '<div class="card"><h3>مشخصات فنی</h3><div class="fg">'+
+ fld('مساحت هر طبقه','t.floorArea',{t:'num',u:'m²',req:1})+fld('تعداد طبقات روی زمین','t.floorsAbove',{t:'num',req:1})+fld('تعداد طبقات زیرزمین / پارکینگ','t.floorsBelow',{t:'num'})+
+ fld('تعداد واحد','t.units',{t:'num'})+fld('نوع سازه','t.structure',{t:'sel',opts:ents(STRUCTN)})+fld('سطح کیفیت تکمیل','t.quality',{t:'sel',opts:ents(QUALN)})+
+ fld('ضریب مفید (قابل فروش به زیربنا)','t.efficiency',{t:'num',u:'٪',h:'معمولاً ۷۵ تا ۸۵٪'})+fld('زیربنای کل از نقشه (اختیاری)','t.builtOverride',{t:'num',u:'m²',h:'اگر پر شود جایگزین محاسبه طبقات می‌شود'})+'</div></div>'+
+ '<div class="card"><h3>زمین و محل اجرا</h3><div class="fg">'+
+ fld('وضعیت مالکیت','l.ownership',{t:'sel',opts:ents(OWN),rr:1})+fld('مساحت زمین','l.landArea',{t:'num',u:'m²'})+
+ (S.l.ownership==='partner'?fld('سهم مالک زمین از واحدها','l.sharePct',{t:'num',u:'٪',req:1}):fld('قیمت زمین','l.price',{t:'num',u:'تومان',req:1})+(S.l.ownership==='buy'?fld('هزینه‌های انتقال و عوارض','l.extraPct',{t:'num',u:'٪'}):''))+
+ fld('شرایط خاک','l.soil',{t:'sel',opts:entsN(SOIL)})+fld('دسترسی و محل کارگاه','l.access',{t:'sel',opts:entsN(ACC)})+'</div></div>'+live('derived');
+}
+
+const CATS=[['plan_arch','نقشه معماری'],['plan_struct','نقشه سازه'],['plan_mep','نقشه تأسیسات'],['boq','Excel متره / برآورد'],['pricelist','فهرست‌بها'],['spec','مشخصات فنی'],['other','سایر']];
+function guessCat(f){
+ const n=norm(f.name);
+ if(/فهرست|بها|price|نرخ/.test(n))return 'pricelist';
+ if(/\.(xlsx|xls|xlsm|csv|tsv)$/i.test(f.name))return 'boq';
+ if(/سازه|struct/.test(n))return 'plan_struct';
+ if(/تاسیس|تأسیس|mep|مکانیک|برق/.test(n))return 'plan_mep';
+ if(/مشخصات|spec/.test(n))return 'spec';
+ if(/\.(pdf|png|jpe?g|dwg|dxf)$/i.test(f.name))return 'plan_arch';
+ return 'other';
+}
+function stepDocs(){
+ const docs=S.docs.map(d=>'<tr><td>'+esc(d.name)+'</td><td class="num">'+fa(d.size/1024,0)+' KB</td><td><select data-doc="'+d.id+'">'+CATS.map(c=>'<option value="'+c[0]+'"'+(d.cat===c[0]?' selected':'')+'>'+c[1]+'</option>').join('')+'</select></td><td>'+esc(d.note||'')+'</td><td><button class="btn sm dng" data-act="docdel" data-id="'+d.id+'">حذف</button></td></tr>').join('');
+ const pend=S.pending.map(p=>{
+  const opts=ITEMS.map(i=>'<option value="'+i.k+'"'+(p.cands.indexOf(i.k)>=0?' selected':'')+'>'+esc(i.t)+'</option>').join('');
+  return '<tr><td>'+esc(p.title)+'<br><small style="color:var(--mut)">'+esc(p.docName)+(p.fuzzy?' · تطبیق تقریبی':p.cands.length>1?' · چند تطبیق ممکن':' · بدون تطبیق')+'</small></td><td class="num">'+(p.qty?fa(p.qty,2)+' '+esc(p.unit):'—')+'</td><td class="num">'+(p.price?fa(p.price):'—')+'</td><td><select id="pd_'+p.id+'">'+opts+'<option value="_new">افزودن به‌عنوان ردیف جدید</option></select></td><td style="white-space:nowrap"><button class="btn sm pri" data-act="pendok" data-id="'+p.id+'">تأیید</button> <button class="btn sm" data-act="pendskip" data-id="'+p.id+'">نادیده</button></td></tr>';
+ }).join('');
+ return '<div class="card"><h3>مرکز دریافت مدارک پروژه</h3>'+
+ '<div class="drop" id="drop"><b>فایل‌ها را اینجا رها کنید یا کلیک کنید</b><span>نقشه PDF · فایل Excel/CSV · فهرست‌بها · تصاویر نقشه</span></div>'+
+ '<div class="chips"><span class="chip">PDF</span><span class="chip">Excel (xlsx/xls)</span><span class="chip">CSV</span><span class="chip">تصویر نقشه</span><span class="chip">DWG/DXF</span></div></div>'+
+ '<div class="note"><b>وضعیت این نسخه:</b> فایل‌های Excel و CSV که ستون‌های «شرح»، «مقدار» و «قیمت/فی» داشته باشند به‌صورت خودکار خوانده و با اقلام تطبیق داده می‌شوند. تطبیق‌های نامطمئن به صف تأیید می‌روند. از PDF (متنی یا اسکن‌شده) و تصویر نقشه، با OCR فارسی/انگلیسی، مقادیری مثل مساحت زمین، زیربنا، تعداد طبقات و واحد پیشنهاد می‌شود و فقط پس از تأیید شما در فرم اعمال می‌شود. OCR دقت کامل ندارد، پس هر مقدار را با نقشه مقایسه کنید.</div>'+
+ '<div class="card"><h3>فایل‌های دریافتی <small>'+fa(S.docs.length)+' فایل · فایل تکراری (هم‌نام و هم‌اندازه) پذیرفته نمی‌شود</small></h3>'+(S.docs.length?'<div class="tw"><table class="t"><tr><th>نام فایل</th><th>حجم</th><th>دسته</th><th>نتیجه پردازش</th><th></th></tr>'+docs+'</table></div>':'<p style="color:var(--mut);margin:0">هنوز فایلی دریافت نشده است.</p>')+'</div>'+
+ (S.pending.length?'<div class="card"><h3>موارد مبهم برای تأیید <small>تطبیق خودکار قطعی نبود</small></h3><div class="tw"><table class="t"><tr><th>شرح ردیف</th><th>مقدار</th><th>قیمت</th><th>تطبیق با</th><th></th></tr>'+pend+'</table></div></div>':'')+
+ factsCard()+'<div style="margin:6px 0"><span class="badge">قالب پیشنهادی Excel: ستون‌های «شرح»، «واحد»، «مقدار»، «قیمت واحد»</span> <button class="btn sm" data-act="tpl">دانلود قالب CSV</button></div>';
+}
+
+function factsCard(){
+ if(!S.facts.length)return '';
+ const rows=S.facts.map(f=>{const cur=num(get(S,f.k));return '<tr><td>'+esc(f.label)+'</td><td class="num"><b>'+fa(f.value,2)+'</b></td><td class="num">'+(cur?fa(cur,2):'—')+'</td><td><small style="color:var(--mut)" dir="auto">…'+esc(f.ctx)+'…<br>'+esc(f.doc)+'</small></td><td style="white-space:nowrap"><button class="btn sm pri" data-act="factok" data-id="'+f.id+'">اعمال</button> <button class="btn sm" data-act="factskip" data-id="'+f.id+'">نادیده</button></td></tr>'}).join('');
+ return '<div class="card"><h3>مقادیر پیشنهادی از نقشه <small>پس از تأیید در فرم ثبت می‌شوند</small></h3><div class="tw"><table class="t"><tr><th>فیلد</th><th>مقدار استخراج‌شده</th><th>مقدار فعلی</th><th>متن اطراف</th><th></th></tr>'+rows+'</table></div></div>';
+}
+function badge(x){
+ if(x.price<=0)return '<span class="badge err">قیمت لازم</span>';
+ if(!x.ok)return '<span class="badge warn">تأییدنشده</span>';
+ return '<span class="badge ok">'+({manual:'دستی',list:'فهرست',default:'مرجع'}[x.src]||'تأیید')+'</span>';
+}
+function stepMarket(){
+ const rows=allItems(S).map(it=>{
+  const p=priceInfo(S,it);
+  return '<tr id="pr_'+it.k+'"><td>'+esc(it.t)+(it.custom?' <button class="btn sm dng" data-act="custdel" data-id="'+it.k+'">حذف</button>':'')+'</td><td>'+esc(it.u)+'</td><td style="width:170px"><input data-pk="'+it.k+'" data-t="num" inputmode="decimal" value="'+(p.price||'')+'"></td><td data-bd>'+badge(p)+'</td><td><input type="checkbox" data-ck="'+it.k+'"'+(p.ok&&p.price>0?' checked':'')+'></td></tr>';
+ }).join('');
+ const eq=EQUIP.map(e=>'<tr><td>'+esc(e.t)+'</td><td>ساعت</td><td style="width:170px"><input data-ek="'+e.k+'" data-t="num" inputmode="decimal" value="'+(S.equip[e.k]!=null&&S.equip[e.k]!==''?S.equip[e.k]:e.r)+'"></td></tr>').join('');
+ return '<div class="card"><h3>هزینه‌های منطقه‌ای و نیروی انسانی</h3><div class="fg">'+
+ fld('منطقه اجرا','m.zone',{t:'sel',opts:entsN(ZONE),rr:1})+fld('ضریب منطقه‌ای قیمت','m.regionFactor',{t:'num',h:'از منطقه محاسبه می‌شود؛ قابل ویرایش'})+fld('دستمزد روزانه (میانگین)','m.wage',{t:'num',u:'تومان',req:1})+fld('تعداد نیروی کارگاه','m.crew',{t:'num',u:'نفر',req:1})+fld('تاریخ آخرین بروزرسانی قیمت‌ها','m.priceDate',{ph:'۱۴۰۵/۰۸/۱۰'})+'</div></div>'+
+ '<div class="note"><b>قیمت‌های پیش‌فرض فقط مرجع تقریبی هستند</b> و تا وقتی تیک «تأیید» را نزنید یا قیمت دستی/فهرست‌بها ثبت نشود، در تحلیل به‌عنوان «تأییدنشده» هشدار می‌دهند. همه قیمت‌ها «فقط مصالح» (بدون دستمزد) هستند؛ دستمزد جداگانه محاسبه می‌شود.</div>'+
+ '<div class="card"><h3>بانک قیمت مصالح <small>در نبود قیمت معتبر، استعلام بگیرید یا قیمت دستی بزنید</small></h3><div data-live="priceStat">'+LIVE.priceStat()+'</div>'+
+ '<div class="tw" style="margin-top:10px"><table class="t"><tr><th>شرح</th><th>واحد</th><th>قیمت واحد (تومان)</th><th>منبع</th><th>تأیید</th></tr>'+rows+'</table></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn" data-act="confirmall">تأیید همه قیمت‌های موجود</button><button class="btn" data-act="inquiry">کپی فهرست استعلام</button></div></div>'+
+ '<div class="card"><h3>افزودن ردیف دلخواه <small>مثلاً آسانسور، پارکینگ مکانیزه</small></h3><div class="fg"><label class="f"><span>شرح</span><input id="cu_t"></label><label class="f"><span>واحد</span><input id="cu_u" placeholder="عدد"></label><label class="f"><span>مقدار کل</span><input id="cu_q" data-t="num"></label><label class="f"><span>قیمت واحد</span><input id="cu_p" data-t="num"></label></div><div style="margin-top:10px"><button class="btn" data-act="custadd">افزودن</button></div></div>'+
+ '<div class="card"><h3>نرخ تجهیزات و ماشین‌آلات</h3><div class="tw"><table class="t"><tr><th>شرح</th><th>واحد</th><th>نرخ ساعتی (تومان)</th></tr>'+eq+'</table></div></div>';
+}
+
+function stepEng(){
+ const si=SKEYS.indexOf(S.t.structure);
+ const rows=ITEMS.map(it=>{const v=(S.coef[S.t.structure]||{})[it.k];return '<tr><td>'+esc(it.t)+'</td><td>'+it.u+'/m²</td><td style="width:150px"><input data-cf="'+it.k+'" data-t="num" inputmode="decimal" placeholder="'+it.c[si]+'" value="'+(v!==undefined&&v!==''?v:'')+'"></td><td class="num">'+it.c[si]+'</td></tr>'}).join('');
+ const lv=(S.coef[S.t.structure]||{}).labor;
+ return '<div class="note">موتور قانون‌محور، مقادیر را از <b>ضرایب مصرف هر مترمربع</b> برای «'+STRUCTN[S.t.structure]+'» می‌سازد. اگر از فایل متره، مقدار آمده باشد، همان جایگزین ضریب می‌شود. هر عدد در تب «ردیابی محاسبات» قابل بررسی است.</div>'+
+ '<div class="card"><h3>هزینه‌های غیرمستقیم</h3><div class="fg">'+fld('سربار و هزینه‌های عمومی','ind.overhead',{t:'num',u:'٪'})+fld('تجهیز و برچیدن کارگاه','ind.site',{t:'num',u:'٪'})+fld('حمل‌ونقل (از مصالح)','ind.transport',{t:'num',u:'٪'})+fld('طراحی، نظارت، پروانه و عوارض','ind.design',{t:'num',u:'٪'})+fld('پیش‌بینی‌نشده','ind.contingency',{t:'num',u:'٪'})+'</div></div>'+
+ '<div class="card"><h3>ضرایب مصرف <small>خالی = مقدار پیش‌فرض (ستون آخر)</small></h3><div class="tw"><table class="t"><tr><th>شرح</th><th>واحد</th><th>ضریب شما</th><th>پیش‌فرض</th></tr>'+rows+
+ '<tr><td>نیروی انسانی</td><td>نفر-روز/m²</td><td><input data-cf="labor" data-t="num" inputmode="decimal" placeholder="'+LABOR[si]+'" value="'+(lv!==undefined&&lv!==''?lv:'')+'"></td><td class="num">'+LABOR[si]+'</td></tr></table></div></div>'+
+ live('engOut');
+}
+
+function stepFin(){
+ return '<div class="card"><h3>منابع مالی</h3><div class="fg">'+fld('سهم تسهیلات از هزینه ساخت','f.loanPct',{t:'num',u:'٪',h:'مابقی سرمایه آورده است'})+fld('نرخ سود سالانه تسهیلات','f.rate',{t:'num',u:'٪'})+fld('مدت بازپرداخت','f.term',{t:'num',u:'ماه'})+fld('نرخ تنزیل (هزینه فرصت سرمایه)','f.discount',{t:'num',u:'٪'})+fld('تورم سالانه هزینه ساخت','f.costInfl',{t:'num',u:'٪'})+fld('رشد سالانه قیمت فروش/اجاره','f.priceInfl',{t:'num',u:'٪'})+fld('مالیات بر سود','f.tax',{t:'num',u:'٪',h:'در پایان پروژه از سود مثبت کسر می‌شود'})+'</div></div>'+
+ '<div class="card"><h3>درآمد</h3><div class="fg">'+fld('مدل درآمدی','inc.model',{t:'sel',opts:ents(MODEL),rr:1})+
+ (S.inc.model!=='rent'?fld('قیمت فروش هر m² (به قیمت امروز)','inc.price',{t:'num',u:'تومان',req:1})+fld('پیش‌فروش در دوران ساخت','inc.presale',{t:'num',u:'٪'})+fld('شروع پیش‌فروش (ماه)','inc.presaleStart',{t:'num'})+fld('فروش مابقی پس از اتمام','inc.tail',{t:'num',u:'ماه'})+fld('درآمد پارکینگ/انباری/تجاری','inc.other',{t:'num',u:'تومان'}):'')+
+ (S.inc.model==='mixed'?fld('سهم فروش از سطح قابل عرضه','inc.saleShare',{t:'num',u:'٪'}):'')+
+ (S.inc.model!=='sale'?fld('اجاره ماهانه هر m²','inc.rent',{t:'num',u:'تومان',req:1})+fld('ضریب اشغال','inc.occ',{t:'num',u:'٪'})+fld('مدت بهره‌برداری','inc.rentYears',{t:'num',u:'سال'})+fld('ارزش پایانی ملک (٪ قیمت فروش)','inc.resPct',{t:'num',u:'٪'})+(S.inc.model==='rent'?fld('قیمت فروش مرجع هر m² (برای ارزش پایانی)','inc.price',{t:'num',u:'تومان'}):''):'')+
+ '</div></div>'+
+ '<div class="card"><h3>زمان‌بندی</h3><div class="fg">'+fld('تاریخ شروع (شمسی)','sch.start',{ph:'۱۴۰۵/۰۹/۰۱'})+fld('مدت اجرا — دستی (خالی = خودکار)','sch.durOverride',{t:'num',u:'ماه',h:'محاسبه خودکار: '+fa(CUR.durAuto)+' ماه'})+'</div></div>'+
+ '<div class="card"><h3>شرایط قرارداد</h3><div class="fg">'+fld('نوع پیمان','ct.type',{t:'sel',opts:ents(CTYPE)})+fld('ضریب پیمان','ct.coef',{t:'num',h:'ضریب کلی پیمانکار؛ برای امانی ۱'})+fld('پیش‌پرداخت','ct.adv',{t:'num',u:'٪'})+fld('حسن‌انجام‌کار (نگهداری)','ct.ret',{t:'num',u:'٪',h:'۳ ماه پس از اتمام آزاد می‌شود'})+'</div>'+
+ '<p style="color:var(--mut);font-size:12.5px;margin:10px 0 0">در قرارداد «مقطوع» هزینه ساخت تعدیل نمی‌شود؛ در سایر انواع، هزینه بر پایه تورم سالانه بالا رشد می‌کند. در «امانی» پیش‌پرداخت و حسن‌انجام‌کار اعمال نمی‌شود.</p></div>'+live('finOut');
+}
+
+/* نمودار جریان نقدی */
+function chart(R){
+ const n=R.cum.length,W=720,H=250,p=34;
+ const mx=Math.max(1,...R.cum.map(Math.abs),...R.eCF.map(Math.abs));
+ const x=i=>p+(W-2*p)*i/Math.max(1,n-1),y=v=>H/2-(H/2-p/2)*v/mx;
+ const bw=Math.max(2,(W-2*p)/n*.55);
+ const bars=R.eCF.map((v,i)=>'<rect x="'+(x(i)-bw/2).toFixed(1)+'" y="'+Math.min(y(v),y(0)).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+Math.abs(y(v)-y(0)).toFixed(1)+'" fill="'+(v>=0?'#35b27a':'#e0604c')+'" opacity=".5"/>').join('');
+ const line=R.cum.map((v,i)=>x(i).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ const lab=[0,Math.round((n-1)/2),n-1].map(i=>'<text x="'+x(i)+'" y="'+(H-6)+'" fill="#8f9bb5" font-size="11" text-anchor="middle">ماه '+fa(i)+'</text>').join('');
+ return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;direction:ltr"><line x1="'+p+'" x2="'+(W-p)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="#3a4668"/>'+bars+'<polyline points="'+line+'" fill="none" stroke="#d8ae4f" stroke-width="2.5"/>'+lab+
+ '<text x="'+p+'" y="14" fill="#8f9bb5" font-size="11">میله‌ها: جریان نقدی ماهانه سرمایه‌گذار · خط طلایی: تجمعی</text></svg>';
+}
+
+function stepAnalysis(){
+ const R=CUR,m=R.m,dr=num(S.f.discount)/100;
+ const sc=SCEN.map(s=>({n:s.n,R:s.n==='پایه'?R:compute(S,s.o)}));
+ const P=sc[2].R;
+ const be=breakEven(S),mc=monteCarlo(S),rk=risksOf(S,R,P,mc);LASTMC=mc;
+ const base=m.profit;
+ const sens=SENS.map(([lab,list,u])=>{
+  return '<tr><td colspan="5" style="background:#111a2e;color:var(--gold)">'+lab+'</td></tr>'+list.map(([d,o])=>{
+   const r=compute(S,o).m,dl=base!==0?(r.profit-base)/Math.abs(base):null;
+   const w=dl==null?0:clamp(Math.abs(dl)*100,0,100);
+   return '<tr><td class="num">'+(d>0?'+':'')+fa(d)+(u==='pt'?' امتیاز':'٪')+'</td><td class="num">'+money(r.profit)+'</td><td class="num" style="color:'+(dl<0?'var(--err)':'var(--ok)')+'">'+(dl==null?'—':(dl>0?'+':'')+fa(dl*100,0)+'٪')+'</td><td class="num">'+pct(r.irrE)+'</td><td style="width:120px"><div class="bar"><i style="width:'+w+'%;background:'+(dl<0?'var(--err)':'var(--ok)')+'"></i></div></td></tr>';
+  }).join('');
+ }).join('');
+ const sRows=[['سود خالص',x=>money(x.m.profit)],['درآمد کل',x=>money(x.m.revenue)],['هزینه تمام‌شده',x=>money(x.m.totalCost)],['حاشیه سود',x=>pct(x.m.margin)],['ROI',x=>pct(x.m.roi)],['IRR سالانه',x=>pct(x.m.irrE)],['NPV سرمایه‌گذار',x=>money(x.m.npvE)],['مدت پروژه (ماه)',x=>fa(x.T)],['بازگشت سرمایه (ماه)',x=>x.m.payback==null?'—':fa(x.m.payback)],['حداکثر سرمایه آورده',x=>money(x.m.peakEq)]];
+ const vd=verdict(R,P,dr);
+ const bdTbl=R.breakdown.map(b=>'<tr><td>'+b[0]+'</td><td class="num">'+money(b[1])+'</td><td class="num">'+pct(m.totalCost>0?b[1]/m.totalCost:null)+'</td></tr>').join('');
+ const need=VAL.filter(v=>v.l==='err');
+ const kp=(l,v,c)=>'<div class="kpi '+(c||'')+'"><small>'+l+'</small><b>'+v+'</b></div>';
+ const beP=be==null?null:num(S.inc.price)*be;
+ const trace=(()=>{const T=compute(S,{trace:1}).trace;return T.map(t=>'<tr><td>'+esc(t.l)+'</td><td>'+esc(t.f)+'</td><td class="num">'+(typeof t.v==='number'&&Math.abs(t.v)<5&&t.u===''?pct(t.v):fa(t.v,2))+' '+esc(t.u)+'</td></tr>').join('')})();
+ const dateInfo=pj(S.sch.start)?'شروع '+faStr(S.sch.start)+' · پایان ساخت '+addM(S.sch.start,R.D):'';
+ return (need.length?'<div class="card" style="border-color:#e0604c66"><h3 style="color:var(--err)">اطلاعات ناقص</h3>'+need.map(v=>'<div class="msg err" data-act="go" data-n="'+v.s+'"><i>⚠</i>'+esc(v.m)+' <span class="badge">مرحله '+fa(v.s)+'</span></div>').join('')+'<small style="color:var(--mut)">نتایج زیر با داده‌های موجود محاسبه شده و قابل اتکا نیست.</small></div>':'')+
+ '<div class="kpis">'+kp('سود خالص',money(m.profit),m.profit>0?'ok':'err')+kp('NPV',money(m.npvE),m.npvE>0?'ok':'err')+kp('IRR سالانه',pct(m.irrE),(m.irrE!=null&&m.irrE>=dr)?'ok':'warn')+kp('ROI',pct(m.roi),'g')+kp('حاشیه سود',pct(m.margin),'g')+kp('بازگشت سرمایه',m.payback==null?'—':fa(m.payback)+' ماه')+kp('سربه‌سر (قیمت فروش)',beP==null?'—':fa(beP)+' /m²')+kp('هزینه تمام‌شده هر m² قابل فروش',R.areas.saleable>0?money(m.totalCost/R.areas.saleable):'—')+kp('احتمال زیان (مونت‌کارلو)',pct(mc.loss,0),mc.loss<.1?'ok':mc.loss<.25?'warn':'err')+kp('امتیاز ریسک',fa(rk.score)+' از ۱۰۰',rk.lvl[1])+'</div>'+
+ '<div class="card"><h3>جریان نقدی سرمایه‌گذار</h3>'+chart(R)+'</div>'+
+ '<div class="card"><h3>ترکیب هزینه تمام‌شده</h3><div class="tw"><table class="t"><tr><th>جزء</th><th>مبلغ (تومان)</th><th>سهم از هزینه تمام‌شده</th></tr>'+bdTbl+'<tr class="tot"><td>هزینه تمام‌شده</td><td class="num">'+money(m.totalCost)+'</td><td></td></tr></table></div><p style="color:var(--mut);font-size:12.5px;margin:8px 0 0">نقطه سربه‌سر: برای صفر شدن سود، حداقل قیمت فروش '+(beP==null?'—':fa(beP)+' تومان بر m²')+' است. معادل فروش حدود '+pct(m.coverPct,0)+' از درآمد برنامه‌ریزی‌شده برای پوشش هزینه‌ها. هزینه فرصت سرمایه آورده (اطلاعاتی): '+money(m.opp)+'.</p></div>'+
+ '<div class="card"><h3>سناریوها</h3><div class="tw"><table class="t"><tr><th></th>'+sc.map(s=>'<th>'+s.n+'</th>').join('')+'</tr>'+sRows.map(r=>'<tr><td>'+r[0]+'</td>'+sc.map(s=>'<td class="num">'+r[1](s.R)+'</td>').join('')+'</tr>').join('')+'</table></div><small style="color:var(--mut)">خوش‌بینانه: قیمت +۱۰٪، هزینه −۵٪، زمان −۱۰٪ · بدبینانه: قیمت −۱۰٪، هزینه +۱۵٪، زمان +۲۵٪، تورم ساخت +۱۰ امتیاز، سود بانکی +۴ امتیاز.</small></div>'+
+ '<div class="card"><h3>تحلیل حساسیت <small>تغییر سود خالص نسبت به حالت پایه</small></h3><div class="tw"><table class="t"><tr><th>تغییر</th><th>سود خالص</th><th>اثر بر سود</th><th>IRR</th><th></th></tr>'+sens+'</table></div></div>'+
+ '<div class="card"><h3>شبیه‌سازی مونت‌کارلو <small>'+fa(mc.n)+' اجرا با عدم‌قطعیت همزمان قیمت، هزینه، زمان، تورم و نرخ سود</small></h3><div class="kpis"><div class="kpi '+(mc.loss<.1?'ok':mc.loss<.25?'warn':'err')+'"><small>احتمال زیان</small><b>'+pct(mc.loss,0)+'</b></div><div class="kpi"><small>سود محتمل (P50)</small><b>'+money(mc.p50)+'</b></div><div class="kpi"><small>بدبینانه (P10)</small><b>'+money(mc.p10)+'</b></div><div class="kpi"><small>خوش‌بینانه (P90)</small><b>'+money(mc.p90)+'</b></div><div class="kpi"><small>احتمال IRR کمتر از نرخ تنزیل</small><b>'+pct(mc.low,0)+'</b></div></div>'+hist(mc.pr)+'<small style="color:var(--mut)">توزیع مثلثی: قیمت ۸۵ تا ۱۱۲٪، هزینه ۹۲ تا ۱۲۵٪، مدت ۹۰ تا ۱۴۰٪، تورم ساخت −۵ تا +۱۵ امتیاز، نرخ سود −۲ تا +۶ امتیاز. نتیجه تکرارپذیر است.</small></div>'+
+ '<div class="card"><h3>نمودار تورنادو <small>دامنه تغییر سود خالص به‌ازای هر عامل</small></h3>'+tornado(S,m.profit)+'</div>'+
+ '<div class="card"><h3>تحلیل ریسک <span class="badge '+rk.lvl[1]+'">سطح: '+rk.lvl[0]+'</span></h3>'+(rk.list.length?rk.list.map(r=>'<div class="risk"><span class="badge '+(r.l==='hi'?'err':r.l==='md'?'warn':'')+'">'+(r.l==='hi'?'زیاد':r.l==='md'?'متوسط':'کم')+'</span><span>'+esc(r.t)+'</span></div>').join(''):'<p style="margin:0;color:var(--ok)">ریسک مهمی شناسایی نشد.</p>')+'</div>'+
+ '<div class="card"><h3>ردیابی محاسبات <small>هر عدد با فرمول و ورودی قابل بررسی است</small></h3><details><summary>نمایش جدول ردیابی</summary><div class="tw" style="margin-top:8px"><table class="t"><tr><th>مورد</th><th>فرمول / منبع</th><th>مقدار</th></tr>'+trace+'</table></div></details><div style="margin-top:10px"><button class="btn sm" data-act="csvtrace">دریافت CSV ردیابی</button></div></div>'+
+ '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px"><button class="btn pri" data-act="print">چاپ / ذخیره گزارش PDF</button><button class="btn" data-act="xlsx">خروجی Excel کامل</button><button class="btn" data-act="export">پشتیبان JSON پروژه</button></div>'+
+ '<section class="report" id="report">'+report(R,P,rk,vd,beP,dateInfo)+'</section>';
+}
+function verdict(R,P,dr){
+ const m=R.m;
+ if(!(m.revenue>0))return['نامشخص (درآمد وارد نشده)','mut'];
+ if(m.profit>0&&m.irrE!=null&&m.irrE>=dr&&m.margin>=.15&&P.m.profit>0)return['توجیه‌پذیر','ok'];
+ if(m.profit>0&&m.npvE>0)return['مشروط به کنترل ریسک','warn'];
+ return['فاقد توجیه اقتصادی در شرایط فعلی','err'];
+}
+function report(R,P,rk,vd,beP,dateInfo){
+ const m=R.m,a=R.areas,tb=(rows)=>'<table class="t">'+rows.map(r=>'<tr><td>'+r[0]+'</td><td class="num">'+r[1]+'</td></tr>').join('')+'</table>';
+ return '<h1>گزارش توجیه اقتصادی پروژه «'+esc(S.p.name||'—')+'»</h1><p style="margin:0;color:#667">ESKAN INTELLIGENCE · تهیه‌شده در '+new Date().toLocaleDateString('fa-IR')+(dateInfo?' · '+dateInfo:'')+'</p>'+
+ '<h2>۱. جمع‌بندی</h2><p>نتیجه: <span class="vd '+vd[1]+'">'+vd[0]+'</span></p><p>در حالت پایه، پروژه با هزینه تمام‌شده <b>'+money(m.totalCost)+' تومان</b> و درآمد <b>'+money(m.revenue)+' تومان</b>، سود خالص <b>'+money(m.profit)+' تومان</b> (حاشیه '+pct(m.margin)+') و IRR سالانه '+pct(m.irrE)+' دارد. NPV با نرخ تنزیل '+fa(num(S.f.discount))+'٪ برابر '+money(m.npvE)+' تومان است. حداکثر سرمایه آورده '+money(m.peakEq)+' تومان و مدت پروژه '+fa(R.T)+' ماه (ساخت '+fa(R.D)+' ماه) است. در سناریوی بدبینانه سود خالص '+money(P.m.profit)+' تومان می‌شود. امتیاز ریسک '+fa(rk.score)+' از ۱۰۰ ('+rk.lvl[0]+') است.'+(LASTMC?' در شبیه‌سازی مونت‌کارلو احتمال زیان '+pct(LASTMC.loss,0)+' و سود محتمل '+money(LASTMC.p50)+' تومان برآورد می‌شود.':'')+'</p>'+
+ '<h2>۲. مشخصات پروژه</h2>'+tb([['نوع / سازه',PTYPE[S.p.type]+' / '+STRUCTN[S.t.structure]],['موقعیت',esc(S.p.province+(S.p.city?'، '+S.p.city:''))],['کارفرما',esc(S.p.client||'—')],['زیربنای کل',fa(a.built)+' m²'],['مساحت قابل فروش/اجاره',fa(a.saleable)+' m²'],['مالکیت زمین',OWN[S.l.ownership]],['مدارک دریافتی',fa(S.docs.length)+' فایل']])+
+ '<h2>۳. برآورد هزینه</h2>'+tb(R.breakdown.map(b=>[b[0],money(b[1])+' تومان']).concat([['<b>هزینه تمام‌شده</b>','<b>'+money(m.totalCost)+' تومان</b>']]))+
+ '<h2>۴. درآمد و تأمین مالی</h2>'+tb([['مدل درآمدی',MODEL[S.inc.model]],['قیمت فروش (امروز)',fa(num(S.inc.price))+' تومان/m²'],['نسبت تسهیلات',fa(num(S.f.loanPct))+'٪ هزینه ساخت با نرخ '+fa(num(S.f.rate))+'٪'],['نوع پیمان',CTYPE[S.ct.type]],['تورم ساخت / رشد قیمت',fa(num(S.f.costInfl))+'٪ / '+fa(num(S.f.priceInfl))+'٪']])+
+ '<h2>۵. شاخص‌های اقتصادی</h2>'+tb([['NPV',money(m.npvE)+' تومان'],['IRR سالانه سرمایه‌گذار',pct(m.irrE)],['IRR کل پروژه (بدون وام)',pct(m.irrP)],['ROI',pct(m.roi)],['بازگشت سرمایه',m.payback==null?'—':fa(m.payback)+' ماه'],['حداقل قیمت سربه‌سر',beP==null?'—':fa(beP)+' تومان/m²']])+
+ '<h2>۶. ریسک‌ها</h2><ul>'+(rk.list.length?rk.list.map(r=>'<li>'+esc(r.t)+'</li>').join(''):'<li>ریسک مهمی شناسایی نشد.</li>')+'</ul>'+
+ '<h2>۷. مفروضات و محدودیت‌ها</h2><ul><li>مقادیر مصالح بر پایه ضرایب مصرف هر مترمربع یا فایل‌های متره دریافتی محاسبه شده و جایگزین متره تفصیلی نیست.</li><li>قیمت‌هایی که تأیید نشده‌اند با برچسب «مرجع/تأییدنشده» محاسبه شده‌اند ('+fa(R.unconf.length)+' قلم).</li><li>مالیات بر درآمد و عوارض خاص پروژه جز مبالغ درصدی غیرمستقیم لحاظ نشده است.</li><li>تحلیل ماهانه و اسمی است؛ تورم هزینه و قیمت با نرخ‌های ورودی اعمال شده است.</li></ul>';
+}
+
+/* ---------- رندر ---------- */
+function renderSteps(){
+ $('#steps').innerHTML=STEPS.map((s,i)=>{
+  const n=i+1,vs=VAL.filter(v=>v.s===n),lv=vs.some(v=>v.l==='err')?'err':vs.length?'warn':'ok';
+  return '<div class="st'+(S.step===n?' on':'')+'" data-act="go" data-n="'+n+'"><span class="dot '+lv+'"></span><span class="n">0'+n+'</span><div><div class="tt">'+s[0]+'</div><div class="ss">'+s[1]+'</div></div></div>';
+ }).join('');
+}
+function renderSide(){
+ const R=CUR,m=R.m;
+ const msgs=VAL.slice(0,8).map(v=>'<div class="msg '+v.l+'" data-act="go" data-n="'+v.s+'"><i>'+(v.l==='err'?'●':'○')+'</i><span>'+esc(v.m)+'</span></div>').join('');
+ $('#side').innerHTML='<div class="card"><h3>خلاصه زنده</h3><dl><dt>پروژه</dt><dd style="direction:rtl">'+esc(S.p.name||'—')+'</dd><dt>زیربنا</dt><dd>'+fa(R.areas.built)+' m²</dd><dt>هزینه ساخت</dt><dd>'+money(m.cons0)+'</dd><dt>هزینه تمام‌شده</dt><dd>'+money(m.totalCost)+'</dd><dt>درآمد</dt><dd>'+money(m.revenue)+'</dd><dt>سود خالص</dt><dd style="color:'+(m.profit>0?'var(--ok)':'var(--err)')+'">'+money(m.profit)+'</dd><dt>IRR</dt><dd>'+pct(m.irrE)+'</dd><dt>مدت</dt><dd>'+fa(R.D)+' ماه</dd></dl></div>'+
+ '<div class="card"><h3>کنترل کیفیت داده <small>'+fa(VAL.length)+' مورد</small></h3>'+(msgs||'<p style="margin:0;color:var(--ok)">اطلاعات کامل است.</p>')+'</div>';
+}
+function renderMain(){
+ const f=[stepProject,stepDocs,stepMarket,stepEng,stepFin,stepAnalysis][S.step-1];
+ const n=S.step;
+ $('#main').innerHTML='<div class="pg"><h2>'+STEPS[n-1][0]+'</h2><p class="lead">'+STEPS[n-1][1]+'</p>'+f()+'<div class="nav noprint">'+(n>1?'<button class="btn" data-act="prev">← مرحله قبل</button>':'<span></span>')+(n<6?'<button class="btn pri" data-act="next">مرحله بعد →</button>':'<span></span>')+'</div></div>';
+ bindDrop();
+}
+function commit(full){
+ S.facts=S.facts||[];S.f=S.f||{};S.updated=Date.now();
+ CUR=compute(S);VAL=validate(S,CUR);save();renderSteps();renderSide();
+ if(full)renderMain();else refreshLive();
+}
+function shell(){
+ const opts=Object.values(DB.projects).map(p=>'<option value="'+p.id+'"'+(p.id===DB.cur?' selected':'')+'>'+esc(p.p.name||'پروژه بدون نام')+'</option>').join('');
+ $('#app').innerHTML='<div class="shell"><div class="top"><div class="brand"><b>ESKAN INTELLIGENCE</b><span>سامانه تحلیل و توجیه اقتصادی پروژه‌های ساختمانی</span></div><div class="sp"></div><select id="proj">'+opts+'</select><button class="btn" data-act="newp">+ پروژه جدید</button><button class="btn" data-act="export">خروجی JSON</button><button class="btn" data-act="sync">☁ همگام‌سازی ابری</button><button class="btn" data-act="import">ورود JSON</button><button class="btn dng" data-act="delp">حذف پروژه</button></div><div class="steps" id="steps"></div><div class="layout"><main id="main"></main><aside id="side" class="side"></aside></div></div>'+DLG()+'<input type="file" id="fi" multiple hidden accept=".pdf,.xlsx,.xls,.xlsm,.csv,.tsv,.png,.jpg,.jpeg,.dwg,.dxf,.txt"><input type="file" id="ji" hidden accept=".json">';
+ $('#proj').onchange=e=>{DB.cur=e.target.value;S=DB.projects[DB.cur];shell();commit(true)};
+ $('#fi').onchange=e=>{addFiles(Array.from(e.target.files));e.target.value=''};
+ $('#ji').onchange=e=>importJSON(e.target.files[0]);
+}
+function bindDrop(){
+ const d=$('#drop');if(!d)return;
+ d.onclick=()=>$('#fi').click();
+ d.ondragover=e=>{e.preventDefault();d.classList.add('ov')};
+ d.ondragleave=()=>d.classList.remove('ov');
+ d.ondrop=e=>{e.preventDefault();d.classList.remove('ov');addFiles(Array.from(e.dataTransfer.files))};
+}
+
+/* ---------- فایل‌ها ---------- */
+function loadXLSX(){return window.XLSX?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js';s.onload=ok;s.onerror=()=>no(new Error('بارگذاری کتابخانه Excel ممکن نشد (اینترنت لازم است)'));document.head.appendChild(s)})}
+async function readTable(f){
+ if(/\.(csv|tsv|txt)$/i.test(f.name))return parseCSV(await f.text());
+ await loadXLSX();
+ const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let rows=[];
+ wb.SheetNames.forEach(n=>{rows=rows.concat(XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''}))});
+ return rows.filter(r=>r.some(c=>String(c).trim()!==''));
+}
+const CDN={pdf:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',pdfw:'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js',ocr:'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js',sb:'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2'};
+function loadScript(u,flag){return window[flag]?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>no(new Error('بارگذاری کتابخانه ممکن نشد (اینترنت لازم است)'));document.head.appendChild(s)})}
+async function ocrImage(src){
+ await loadScript(CDN.ocr,'Tesseract');
+ const r=await Tesseract.recognize(src,'fas+eng',{logger:m=>{if(m.status==='recognizing text'&&Math.round(m.progress*100)%25===0)toast('OCR: '+fa(Math.round(m.progress*100))+'٪')}});
+ return r.data.text||'';
+}
+async function pdfText(f){
+ await loadScript(CDN.pdf,'pdfjsLib');
+ pdfjsLib.GlobalWorkerOptions.workerSrc=CDN.pdfw;
+ const doc=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise;
+ const n=Math.min(doc.numPages,40);let txt='',ocr=false;
+ for(let i=1;i<=n;i++){const pg=await doc.getPage(i);const c=await pg.getTextContent();txt+=c.items.map(x=>x.str).join(' ')+'\n'}
+ if(txt.replace(/\s/g,'').length<60){
+  ocr=true;txt='';
+  for(let i=1;i<=Math.min(3,n);i++){
+   const pg=await doc.getPage(i),vp=pg.getViewport({scale:2}),cv=document.createElement('canvas');
+   cv.width=vp.width;cv.height=vp.height;
+   await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+   txt+=await ocrImage(cv)+'\n';
+  }
+ }
+ return{text:txt,pages:doc.numPages,ocr};
+}
+async function addFiles(files){
+ for(const f of files){
+  if(S.docs.some(d=>d.name===f.name&&d.size===f.size)){toast('فایل تکراری نادیده گرفته شد: '+f.name);continue}
+  const d={id:uid(),name:f.name,size:f.size,cat:guessCat(f),added:Date.now(),note:''};
+  S.docs.push(d);
+  try{
+   if(/\.(csv|tsv|txt|xlsx|xls|xlsm)$/i.test(f.name)){
+    const rows=await readTable(f);
+    d.note=ingest(S,rows,d);
+    const k=extractFacts(S,rows.map(r=>r.join(' ')).join('\n'),d);if(k)d.note+='، '+fa(k)+' مقدار فنی پیشنهادی';
+   }else if(/\.pdf$/i.test(f.name)){
+    toast('در حال خواندن PDF…');
+    const r=await pdfText(f),k=extractFacts(S,r.text,d);
+    d.note=fa(r.pages)+' صفحه'+(r.ocr?' (اسکن؛ OCR سه صفحه اول)':'')+' · '+fa(k)+' مقدار پیشنهادی';
+   }else if(/\.(png|jpe?g)$/i.test(f.name)){
+    toast('در حال OCR تصویر…');
+    const k=extractFacts(S,await ocrImage(f),d);
+    d.note='OCR انجام شد · '+fa(k)+' مقدار پیشنهادی';
+   }else d.note='ثبت شد (DWG/DXF و سایر فرمت‌ها فقط بایگانی می‌شوند)';
+  }catch(e){d.note='پردازش ناموفق: '+e.message}
+ }
+ commit(true);
+}
+
+/* ---------- خروجی Excel ---------- */
+async function exportXLSX(){
+ await loadXLSX();
+ const R=CUR,m=R.m,wb=XLSX.utils.book_new();
+ const add=(n,a)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(a),n);
+ add('خلاصه',[['پروژه',S.p.name],['زیربنا (m2)',R.areas.built],['قابل فروش (m2)',R.areas.saleable],['مدت اجرا (ماه)',R.D],['هزینه ساخت (تومان)',m.cons0],['هزینه تمام‌شده',m.totalCost],['درآمد',m.revenue],['سود خالص',m.profit],['حاشیه سود',m.margin],['ROI',m.roi],['NPV',m.npvE],['IRR سالانه',m.irrE],['بازگشت سرمایه (ماه)',m.payback],['حداکثر سرمایه آورده',m.peakEq],['مالیات',m.tax]]);
+ add('هزینه',[['جزء','مبلغ (تومان)']].concat(R.breakdown));
+ add('متره',[['شرح','واحد','مقدار','قیمت مؤثر','هزینه','وضعیت قیمت']].concat(R.rows.filter(x=>x.qty>0).map(x=>[x.it.t,x.it.u,x.qty,x.price,x.cost,x.base<=0?'ندارد':x.ok?'تأییدشده':'تأییدنشده'])));
+ add('جریان نقدی',[['ماه','درآمد','هزینه ساخت','زمین','وام دریافتی','بازپرداخت','سود وام','جریان سرمایه‌گذار','تجمعی']].concat(R.eCF.map((v,i)=>[i,R.rev[i],R.cost[i],R.land[i],R.draws[i],R.rep[i],R.intr[i],v,R.cum[i]])));
+ add('سناریوها',[['سناریو','سود خالص','IRR','NPV','مدت (ماه)']].concat(SCEN.map(s=>{const r=compute(S,s.o);return[s.n,r.m.profit,r.m.irrE,r.m.npvE,r.T]})));
+ add('ردیابی',[['مورد','فرمول','مقدار','واحد']].concat(compute(S,{trace:1}).trace.map(t=>[t.l,t.f,t.v,t.u])));
+ wb.Workbook={Views:[{RTL:true}]};
+ XLSX.writeFile(wb,(S.p.name||'eskan-project')+'.xlsx');
+}
+
+/* ---------- همگام‌سازی Supabase ---------- */
+const SBK='eskan_sb';
+const SQL='create table if not exists eskan_projects(\n  id text primary key,\n  owner uuid not null default auth.uid(),\n  name text,\n  data jsonb not null,\n  updated_at timestamptz not null default now()\n);\nalter table eskan_projects enable row level security;\ncreate policy "own rows" on eskan_projects\n  for all to authenticated\n  using (owner = auth.uid()) with check (owner = auth.uid());';
+const sbCfg=()=>{try{return JSON.parse(localStorage.getItem(SBK)||'{}')}catch(e){return{}}};
+function DLG(){
+ const c=sbCfg();
+ return '<dialog id="dlg"><h3>همگام‌سازی ابری (Supabase)</h3><label class="f"><span>Project URL</span><input id="sb_url" dir="ltr" value="'+esc(c.url||'')+'" placeholder="https://xxxx.supabase.co"></label><label class="f"><span>anon public key</span><input id="sb_key" dir="ltr" value="'+esc(c.key||'')+'"></label><div class="fg"><label class="f"><span>ایمیل</span><input id="sb_em" dir="ltr" autocomplete="username"></label><label class="f"><span>رمز عبور</span><input id="sb_pw" type="password" dir="ltr" autocomplete="current-password"></label></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px"><button class="btn" data-act="sbsave">ذخیره تنظیمات</button><button class="btn" data-act="sblogin">ورود</button><button class="btn pri" data-act="sbpush">ارسال به ابر</button><button class="btn" data-act="sbpull">دریافت از ابر</button></div><details><summary>SQL ساخت جدول (یک بار در SQL Editor اجرا شود)</summary><pre>'+esc(SQL)+'</pre><button class="btn sm" data-act="sbsql">کپی SQL</button></details><p style="color:var(--mut);font-size:12px">رمز ذخیره نمی‌شود. فقط کلید anon استفاده می‌شود و دسترسی با RLS محدود به ردیف‌های خود کاربر است.</p><div style="text-align:left"><button class="btn" data-act="sbclose">بستن</button></div></dialog>';
+}
+function sbSaveCfg(){const u=$('#sb_url'),k=$('#sb_key');if(u&&k)localStorage.setItem(SBK,JSON.stringify({url:u.value.trim(),key:k.value.trim()}))}
+let SB=null,SBU='';
+async function sbClient(){
+ sbSaveCfg();const c=sbCfg();
+ if(!c.url||!c.key)throw new Error('آدرس پروژه و کلید anon را وارد کنید');
+ await loadScript(CDN.sb,'supabase');
+ if(!SB||SBU!==c.url+c.key){SB=supabase.createClient(c.url,c.key);SBU=c.url+c.key}
+ return SB;
+}
+async function sbLogin(){
+ const sb=await sbClient(),{error}=await sb.auth.signInWithPassword({email:$('#sb_em').value.trim(),password:$('#sb_pw').value});
+ if(error)throw new Error(error.message);$('#sb_pw').value='';
+}
+async function sbReady(){const sb=await sbClient(),{data}=await sb.auth.getSession();if(!data.session)throw new Error('ابتدا با ایمیل و رمز وارد شوید');return sb}
+async function sbPush(){
+ const sb=await sbReady(),rows=Object.values(DB.projects).map(p=>({id:p.id,name:p.p.name||'',data:p,updated_at:new Date(p.updated||Date.now()).toISOString()}));
+ const{error}=await sb.from('eskan_projects').upsert(rows);if(error)throw new Error(error.message);return rows.length;
+}
+async function sbPull(){
+ const sb=await sbReady(),{data,error}=await sb.from('eskan_projects').select('id,data');
+ if(error)throw new Error(error.message);let n=0;
+ (data||[]).forEach(r=>{const l=DB.projects[r.id];if(!l||(r.data.updated||0)>(l.updated||0)){DB.projects[r.id]=Object.assign(newState(),r.data);n++}});
+ if(!DB.projects[DB.cur])DB.cur=Object.keys(DB.projects)[0];
+ S=DB.projects[DB.cur];shell();commit(true);return n;
+}
+function importJSON(f){
+ if(!f)return;
+ f.text().then(t=>{try{const p=JSON.parse(t);if(!p.p||!p.t)throw 0;p.id=uid();DB.projects[p.id]=Object.assign(newState(),p);DB.cur=p.id;S=DB.projects[p.id];shell();commit(true);toast('پروژه وارد شد')}catch(e){toast('فایل JSON معتبر نیست')}});
+ $('#ji').value='';
+}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:type||'application/octet-stream'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+
+/* ---------- رویدادها ---------- */
+function onChange(e){
+ const el=e.target;
+ if(el.dataset.k){
+  let v=el.value;
+  if(el.dataset.t==='num'){v=v===''?'':num(v);el.value=v}
+  set(S,el.dataset.k,v);
+  if(el.dataset.k==='m.zone')S.m.regionFactor=ZONE[v][1];
+  if(el.dataset.k==='p.name'){const o=$('#proj option[value="'+S.id+'"]');if(o)o.textContent=v||'پروژه بدون نام'}
+  commit(!!el.dataset.rr);return;
+ }
+ if(el.dataset.pk){const k=el.dataset.pk,v=num(el.value);el.value=v||'';S.prices[k]={price:v,src:'manual',ok:v>0};const tr=$('#pr_'+k);if(tr){$('[data-bd]',tr).innerHTML=badge(S.prices[k]);$('[data-ck]',tr).checked=v>0}commit(false);return}
+ if(el.dataset.ck){const k=el.dataset.ck,it=allItems(S).find(i=>i.k===k),p=Object.assign({},priceInfo(S,it));p.ok=el.checked&&p.price>0;if(el.checked&&p.price<=0){el.checked=false;toast('ابتدا قیمت را وارد کنید')}S.prices[k]=p;$('[data-bd]',$('#pr_'+k)).innerHTML=badge(p);commit(false);return}
+ if(el.dataset.ek){const v=num(el.value);S.equip[el.dataset.ek]=v;el.value=v;commit(false);return}
+ if(el.dataset.cf){const st=S.t.structure;S.coef[st]=S.coef[st]||{};const v=el.value===''?'':num(el.value);S.coef[st][el.dataset.cf]=v;commit(false);return}
+ if(el.dataset.doc){const d=S.docs.find(x=>x.id===el.dataset.doc);if(d){d.cat=el.value;commit(true)}return}
+}
+function onClick(e){
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const a=el.dataset.act,id=el.dataset.id;
+ if(a==='go'){S.step=+el.dataset.n;commit(true);window.scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='next'){S.step=Math.min(6,S.step+1);commit(true);window.scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='prev'){S.step=Math.max(1,S.step-1);commit(true);window.scrollTo({top:0,behavior:'smooth'})}
+ else if(a==='newp'){const s=newState();DB.projects[s.id]=s;DB.cur=s.id;S=s;shell();commit(true)}
+ else if(a==='delp'){if(!confirm('این پروژه برای همیشه حذف شود؟'))return;delete DB.projects[DB.cur];const ks=Object.keys(DB.projects);if(!ks.length){const s=newState();DB.projects[s.id]=s;ks.push(s.id)}DB.cur=ks[0];S=DB.projects[DB.cur];shell();commit(true)}
+ else if(a==='export'){download((S.p.name||'eskan-project')+'.json',JSON.stringify(S,null,1),'application/json')}
+ else if(a==='import'){$('#ji').click()}
+ else if(a==='print'){document.body.classList.add('pr');setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove('pr'),400)},50)}
+ else if(a==='docdel'){delete S.boqd[id];S.pending=S.pending.filter(p=>p.doc!==id);S.docs=S.docs.filter(d=>d.id!==id);commit(true)}
+ else if(a==='pendok'){
+  const p=S.pending.find(x=>x.id===id),sel=$('#pd_'+id).value;if(!p)return;
+  if(sel==='_new'){
+   const nt=norm(p.title),ex=S.custom.find(c=>norm(c.t)===nt&&c.u===(p.unit||'عدد'));
+   if(ex){ex.qty=num(ex.qty)+p.qty;if(p.price>0)S.prices[ex.k]={price:p.price,src:'list',ok:true}}
+   else{const k='c_'+uid();S.custom.push({k,t:p.title,u:p.unit||'عدد',qty:p.qty});if(p.price>0)S.prices[k]={price:p.price,src:'list',ok:true}}
+  }else applyRow(S,sel,p.qty,p.price,p.doc);
+  S.pending=S.pending.filter(x=>x.id!==id);commit(true);
+ }
+ else if(a==='pendskip'){S.pending=S.pending.filter(x=>x.id!==id);commit(true)}
+ else if(a==='confirmall'){allItems(S).forEach(it=>{const p=priceInfo(S,it);if(p.price>0)S.prices[it.k]=Object.assign({},p,{ok:true})});commit(true);toast('همه قیمت‌های موجود تأیید شد')}
+ else if(a==='inquiry'){
+  const L=allItems(S).filter(it=>{const p=priceInfo(S,it);return p.price<=0||!p.ok}).map(it=>'- '+it.t+' ('+it.u+')');
+  const t='استعلام قیمت — پروژه '+(S.p.name||'')+' — '+S.p.province+(S.p.city?'، '+S.p.city:'')+'\nلطفاً قیمت واحد اقلام زیر (فقط مصالح، تحویل در محل) را اعلام کنید:\n'+(L.join('\n')||'- (همه اقلام تأیید شده‌اند)');
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('فهرست استعلام کپی شد'),()=>prompt('متن استعلام را کپی کنید:',t));
+ }
+ else if(a==='custadd'){
+  const t=$('#cu_t').value.trim();if(!t){toast('شرح را وارد کنید');return}
+  const u=$('#cu_u').value.trim()||'عدد',q=num($('#cu_q').value),p=num($('#cu_p').value);
+  if(S.custom.some(c=>norm(c.t)===norm(t)&&c.u===u)){toast('این ردیف قبلاً ثبت شده است');return}
+  const k='c_'+uid();S.custom.push({k,t,u,qty:q});if(p>0)S.prices[k]={price:p,src:'manual',ok:true};commit(true);
+ }
+ else if(a==='custdel'){S.custom=S.custom.filter(c=>c.k!==id);delete S.prices[id];commit(true)}
+ else if(a==='csvtrace'){const T=compute(S,{trace:1}).trace;download('eskan-trace.csv','\ufeff'+'مورد,فرمول,مقدار,واحد\n'+T.map(t=>[t.l,t.f,t.v,t.u].map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')}
+ else if(a==='factok'){const f=S.facts.find(x=>x.id===id);if(f){set(S,f.k,f.value);S.facts=S.facts.filter(x=>x.k!==f.k);commit(true);toast('اعمال شد: '+f.label)}}
+ else if(a==='factskip'){S.facts=S.facts.filter(x=>x.id!==id);commit(true)}
+ else if(a==='xlsx'){exportXLSX().catch(e=>toast(e.message))}
+ else if(a==='sync'){$('#dlg').showModal()}
+ else if(a==='sbclose'){$('#dlg').close()}
+ else if(a==='sbsave'){sbSaveCfg();toast('تنظیمات ذخیره شد')}
+ else if(a==='sblogin'){sbLogin().then(()=>toast('وارد شدید'),e=>toast(e.message))}
+ else if(a==='sbpush'){sbPush().then(n=>toast(fa(n)+' پروژه به ابر ارسال شد'),e=>toast(e.message))}
+ else if(a==='sbpull'){sbPull().then(n=>toast(fa(n)+' پروژه از ابر دریافت شد'),e=>toast(e.message))}
+ else if(a==='sbsql'){(navigator.clipboard?navigator.clipboard.writeText(SQL):Promise.reject()).then(()=>toast('SQL کپی شد'),()=>toast('کپی ممکن نشد؛ دستی انتخاب کنید'))}
+ else if(a==='tpl'){download('eskan-template.csv','\ufeff'+'شرح,واحد,مقدار,قیمت واحد\nبتن ریزی C25,m3,1200,4800000\nمیلگرد آجدار,kg,65000,48000\nسیمان,ton,150,3200000\n','text/csv')}
+}
+
+/* ---------- راه‌اندازی ---------- */
+function boot(){
+ load();shell();
+ document.addEventListener('change',onChange);
+ document.addEventListener('click',onClick);
+ if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+ commit(true);
+}
+if(typeof window!=='undefined'&&typeof document!=='undefined'&&document.getElementById('app'))boot();
+if(typeof module!=='undefined')module.exports={compute,breakEven,validate,risksOf,newState,parseCSV,ingest,SCEN,SENS,num,irrM,monteCarlo,extractFacts,hist,tornado,gantt};
+</script>
+</body>
+</html>
