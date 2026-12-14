@@ -1,8 +1,13 @@
-const C = 'eskan-intelligence-v2';
-const ASSETS = ['./', './eskan-intelligence.html', './manifest.json', './icon.svg'];
+const C = 'eskan-intelligence-v3';
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // هر فایل جدا کش می‌شود تا نبودن یکی (مثل icon.svg) نصب را خراب نکند
+  e.waitUntil(
+    caches.open(C)
+      .then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
@@ -13,17 +18,17 @@ self.addEventListener('activate', e => {
   );
 });
 
-// شبکه اول، در صورت قطعی از کش (کتابخانه‌های CDN هم پس از اولین بار کش می‌شوند)
+// شبکه اول، در صورت قطعی از کش
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
-  if (url.hostname.endsWith('supabase.co')) return; // درخواست‌های API کش نشوند
+  if (url.hostname.endsWith('supabase.co') || url.hostname.endsWith('supabase.in')) return; // API ابری کش نشود
   e.respondWith(
     fetch(e.request)
       .then(r => {
         if (r.ok) { const copy = r.clone(); caches.open(C).then(c => c.put(e.request, copy)); }
         return r;
       })
-      .catch(() => caches.match(e.request).then(r => r || caches.match('./eskan-intelligence.html')))
+      .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html')))
   );
 });
