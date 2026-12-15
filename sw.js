@@ -1,5 +1,10 @@
-const C = 'eskan-intelligence-v3';
-const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
+const C = 'eskan-intelligence-v6';
+const ASSETS = [
+  './', './index.html', './manifest.json',
+  './assets/logo.png', './assets/icon.png', './assets/favicon.ico', './assets/favicon-32.png',
+  './assets/apple-touch-icon.png', './assets/icon-192.png', './assets/icon-512.png',
+  './assets/icon-maskable-512.png'
+];
 
 self.addEventListener('install', e => {
   // هر فایل جدا کش می‌شود تا نبودن یکی (مثل icon.svg) نصب را خراب نکند
