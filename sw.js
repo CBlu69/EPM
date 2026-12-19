@@ -1,4 +1,4 @@
-const C = 'eskan-intelligence-v6';
+const C = 'eskan-intelligence-v7';
 const ASSETS = [
   './', './index.html', './manifest.json',
   './assets/logo.png', './assets/icon.png', './assets/favicon.ico', './assets/favicon-32.png',
