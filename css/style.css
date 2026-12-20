@@ -78,3 +78,28 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .info-body h3{margin:18px 0 5px;color:var(--gold2);font-size:13px}
 .info-body p{line-height:2.1}
 @media(max-width:480px){.eng-module-bar{gap:4px;padding:6px}.eng-module-bar .eng-module-head{padding:8px 6px}.eng-help-btn{padding:8px 7px;font-size:10px}}
+
+/* Engineering Center: live finance + editable schedule */
+.live-finance{margin:18px 0 24px;border-color:#80683f88;background:linear-gradient(155deg,#10233b,#0a192b)}
+.live-finance .eng-section-title,.schedule-panel .eng-section-title{align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.live-finance .eng-section-title h2,.schedule-panel .eng-section-title h2{font-size:18px;margin:4px 0}
+.live-finance .eng-section-title p,.schedule-panel .eng-section-title p{margin:0;color:var(--muted);font-size:11px}
+.live-actions{display:flex;gap:8px;flex-wrap:wrap}
+.live-finance-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
+.live-finance-kpis .card{padding:13px}
+.live-finance-kpis .kpi b{font-size:17px;overflow-wrap:anywhere}
+.schedule-panel{margin-top:24px;border-color:#496b8c}
+.schedule-kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}
+.schedule-kpis .card{padding:12px}
+.schedule-kpis .kpi b{font-size:18px}
+.gantt-wrap{display:grid;gap:9px;padding:14px;background:#071426;border:1px solid var(--line);border-radius:12px;overflow-x:auto}
+.gantt-row{display:grid;grid-template-columns:minmax(145px,220px) minmax(280px,1fr);align-items:center;gap:12px;min-width:470px}
+.gantt-name{font-size:11px;color:#c5d2e2;white-space:normal}
+.gantt-track{height:25px;border-radius:7px;background:repeating-linear-gradient(90deg,#ffffff08 0,#ffffff08 1px,transparent 1px,transparent 10%);position:relative;overflow:hidden}
+.gantt-bar{position:absolute;top:3px;bottom:3px;left:var(--left);width:max(5px,var(--width));border-radius:5px;background:linear-gradient(90deg,#3b82a7,#b58d43);overflow:hidden}
+.gantt-bar:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--done);background:#5fc6a1;opacity:.72}
+.gantt-bar.critical{background:linear-gradient(90deg,#a94c4c,#d7a24f)}
+.gantt-bar span{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:9px;text-shadow:0 1px 3px #000;white-space:nowrap}
+.schedule-panel .table-wrap{margin-top:14px}
+@media(max-width:1000px){.live-finance-kpis,.schedule-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.live-finance .eng-section-title,.schedule-panel .eng-section-title{align-items:stretch}.live-actions{width:100%}.live-actions .btn{flex:1}.live-finance-kpis,.schedule-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.live-finance-kpis .kpi b{font-size:15px}.schedule-panel{padding:12px}}
